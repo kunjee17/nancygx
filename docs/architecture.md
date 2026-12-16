@@ -1,6 +1,6 @@
 ---
 governs:
-  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**', 'research/**', 'docs/reference/**', 'scripts/quality/**']
+  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**', 'research/**', 'docs/reference/**', 'scripts/quality/**', 'nancytest/**']
   shapes: [placement, build-constraints]
   verify: source
 ---
@@ -11,7 +11,10 @@ governs:
 
 | Change | Location | Evidence |
 | --- | --- | --- |
-| Reusable Nancy runtime and external-package contracts | Root Go package and `*_test.go` | `go.mod`, `nancy.go`, `handler.go`, `routing.go`, `response.go` |
+| Reusable Nancy runtime and external-package contracts | Root Go package and `*_test.go` | `go.mod`, `nancy.go`, `handler.go`, `routing.go`, `response.go`, `context.go`, `values.go` |
+| External module/extension contract fixtures | `internal/corefixture/` | `module_test.go`, `catalog_test.go` |
+| Runnable standard middleware composition | `examples/middleware/` | Native HTTP example |
+| Public in-memory application test helpers | `nancytest/` | External package contracts; runtime never imports helpers |
 | Optional generator CLI | `cmd/nancygen/` | `cmd/nancygen/main.go` |
 | Generator parsing/validation/rendering | `internal/nancygen/` | `internal/nancygen/generate.go` |
 | Shared behavior assertions for both API examples | `internal/exampletest/` | `internal/exampletest/greetings.go` |
@@ -79,3 +82,11 @@ superpowers plans remain ignored; durable decisions belong in these docs.
 Doc manifests are generated with the globally installed vibe-architect
 `bin/build-manifest.py`, as required by its shipping workflow. Unknown product
 intent is not inferred from implementation; see `product.md` (`verify: ask`).
+
+Request context/value contracts and deliberate Nancy adaptations are documented in
+`core.md`. Request-owned Items and copied final response state are initialized at
+dispatch; arbitrary application objects remain caller-owned.
+
+Milestone01 criterion evidence and Go adaptations live in `milestone-01.md`.
+Optional generation and public test helpers compose with the root dispatcher;
+request-state factories run after selected captures and before module hooks.

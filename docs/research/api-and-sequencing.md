@@ -27,12 +27,12 @@ See [composition](../../examples/composition/app.go) and
 [generated source](../../examples/generated/zz_nancy.gen.go) for runnable forms.
 Dependencies belong in module factories/closures; requests expose the standard
 request context for cancellation. Avoid process-global mutable request state.
-Future typed capture and binding syntax below is **proposed, unimplemented**:
+Typed capture conversion is current; model binding remains proposed for milestone04:
 
 ```go
 id, err := nancy.Param[int](c, "id")
 if err != nil { return nancy.Text("invalid id").WithStatus(400) }
-// Proposed bind helper; missing and invalid values remain explicit errors.
+// Proposed milestone04 bind helper; missing and invalid values remain explicit errors.
 input, err := nancy.Bind[CreateUser](c)
 ```
 
@@ -49,7 +49,7 @@ semantics remain future work rather than implied features of these sketches.
 | --- | --- | --- |
 | Standard `testing` and `httptest` | No dependencies, table-driven cases, in-memory handlers and real HTTP servers | Default. Recorder output does not prove wire HEAD/upgrade behavior; use real servers for those contracts. |
 | [testify assertions](https://github.com/stretchr/testify#assert-package) | Familiar assertion messages and optional require helpers | Optional in downstream apps; not needed for root research tests. Adds dependency/API surface without changing HTTP semantics. |
-| Nancy-style client/helper | Concise request setup and repeated response assertions | A future thin helper over `http.Handler`; preserve access to request, recorder and context. Shared current contracts live in `internal/exampletest`; do not invent another dispatcher or hide cancellation/errors. |
+| Nancy-style client/helper | Concise request setup and repeated response assertions | The current `nancytest` helper over `http.Handler`; preserve access to request, recorder and context. Shared current contracts live in `internal/exampletest`; do not invent another dispatcher or hide cancellation/errors. |
 
 Primary standard references: [testing](https://pkg.go.dev/testing),
 [httptest](https://pkg.go.dev/net/http/httptest). Keep success, rejected input,

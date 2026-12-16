@@ -346,7 +346,7 @@
       "title": "Specify Nancy 2.x behavior and maintain a feature-to-test parity matrix",
       "issue": 84,
       "owner": "foundation",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test"
@@ -363,10 +363,10 @@
         "Validate that the inventory includes every shipped 2.x package; use the source inventory when wiki pages are incomplete"
       ],
       "target": {
-        "file": "parity/baseline_test.go",
-        "name": "TestBaseline"
+        "file": "internal/parity/inventory_test.go",
+        "name": "TestFeatureInventory"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. Per-row TestFeatureInventory subtests are structural specification evidence, separate from planned behavior destinations; snapshots do not authenticate an extracted archive.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
       ],
@@ -378,7 +378,7 @@
       "title": "Expose a reusable Tower application service",
       "issue": 4,
       "owner": "foundation",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/INancyEngine.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyEngine.cs"
@@ -397,10 +397,10 @@
         "Run a net/http middleware wrapper around the application"
       ],
       "target": {
-        "file": "modules_test.go",
-        "name": "TestContextAndConcurrentApplicationReuse"
+        "file": "module_test.go",
+        "name": "TestGoServiceBoundaryAndMiddlewareFailures"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
       ],
@@ -411,7 +411,7 @@
       "title": "Implement request context and typed parameter access",
       "issue": 5,
       "owner": "foundation",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyContext.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Request.cs",
@@ -431,10 +431,10 @@
         "Assert URL escaping and query parsing do not double-decode input"
       ],
       "target": {
-        "file": "greetings_test.go",
-        "name": "TestParametersAreDecodedOnceAfterRouteMatching"
+        "file": "context_test.go",
+        "name": "TestRequestContextConcurrentIsolation"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DynamicDictionaryFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyContextFixture.cs",
@@ -447,7 +447,7 @@
       "title": "Define response conversion and HTTP metadata contracts",
       "issue": 6,
       "owner": "foundation",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Response.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ResponseExtensions.cs",
@@ -469,9 +469,9 @@
       ],
       "target": {
         "file": "responses_test.go",
-        "name": "TestResponseConversionSignatures"
+        "name": "TestResponseValidationAndConversion"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpLinkBuilderFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ResponseExtensionsFixture.cs",
@@ -484,7 +484,7 @@
       "title": "Build an in-memory application testing client",
       "issue": 7,
       "owner": "testing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Testing",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests"
@@ -503,10 +503,10 @@
         "Add a documented downstream-style test that uses only public APIs"
       ],
       "target": {
-        "file": "parity/browser_test.go",
-        "name": "TestBrowser"
+        "file": "nancytest/client_test.go",
+        "name": "TestRequestInputsReachHandler"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserContextExtensionsFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserFixture.cs"
@@ -518,7 +518,7 @@
       "title": "Register modules and reusable extension catalogs",
       "issue": 8,
       "owner": "foundation",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/INancyModuleCatalog.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/DefaultTypeCatalog.cs"
@@ -537,10 +537,10 @@
         "Verify registration runs once and mutable request state is not shared accidentally"
       ],
       "target": {
-        "file": "modules_test.go",
-        "name": "TestIndependentModulesKeepTheirPrefixes"
+        "file": "catalog_test.go",
+        "name": "TestCatalogExternalOrderAndCauses"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DefaultNancyBootstrapperModuleCatalogFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs"
@@ -3021,7 +3021,7 @@
       "title": "Validate Nancy builder and optional DSL prototype",
       "issue": 15,
       "owner": "foundation",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs"
       ],
@@ -3039,7 +3039,7 @@
         "file": "internal/nancygen/generate_test.go",
         "name": "TestGeneratedWrappersCompileAndExecuteSupportedSignatures"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone01 scoped issue acceptance audited in docs/milestone-01.md, with named behavioral evidence and Go adaptations. This does not claim all future Nancy behavior; other families retain their status. ",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs"
       ],

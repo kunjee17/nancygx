@@ -6,7 +6,8 @@ Generated from each doc's `governs:` frontmatter. Do not hand-edit the block bel
 
 | Doc | Governs paths | Shapes | Verify | Status |
 |---|---|---|---|---|
-| `architecture.md` | `*.go`, `go.mod`, `Taskfile.yml`, `cmd/**`, `internal/**`, `examples/**`, `.github/**`, `research.tmp/**`, `research/**`, `docs/reference/**`, `scripts/quality/**` | `placement`, `build-constraints` | source | — |
+| `architecture.md` | `*.go`, `go.mod`, `Taskfile.yml`, `cmd/**`, `internal/**`, `examples/**`, `.github/**`, `research.tmp/**`, `research/**`, `docs/reference/**`, `scripts/quality/**`, `nancytest/**` | `placement`, `build-constraints` | source | — |
+| `core.md` | `context.go`, `values.go`, `handler.go`, `nancy.go`, `response.go`, `url.go`, `link.go`, `module.go`, `catalog.go` | `public-api`, `request-state` | source | — |
 | `decisions.md` | — | `decisions` | source | — |
 | `product.md` | — | `product` | ask | — |
 

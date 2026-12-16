@@ -6,22 +6,6 @@ import (
 	"reflect"
 )
 
-// Context contains the original HTTP request and selected route metadata.
-// Request.Context() carries standard Go cancellation and deadlines.
-type Context struct {
-	Request *http.Request
-	Route   Route
-	// Params holds decoded route captures for this request only. The comma-ok
-	// map lookup distinguishes a missing parameter from an empty value.
-	Params map[string]string
-}
-
-// Param returns a decoded capture and whether it exists.
-func (c *Context) Param(name string) (string, bool) {
-	value, ok := c.Params[name]
-	return value, ok
-}
-
 // BeforeHook runs after route selection. Nil continues; a response skips later
 // hooks and the handler. Hooks may inspect or change this request's context.
 type BeforeHook func(*Context) *Response
@@ -29,9 +13,10 @@ type BeforeHook func(*Context) *Response
 // Route describes a selected route, independently of the request method. For
 // example, an automatic HEAD request selects a GET route.
 type Route struct {
-	Method string
-	Path   string
-	Module string
+	Method   string
+	Path     string
+	Module   string
+	ModuleID string
 }
 
 type handler func(*Context) (Response, error)
@@ -69,6 +54,10 @@ func compileHandler(value any) handler {
 }
 
 func invoke(h handler, before []BeforeHook, c *Context) (result Response) {
+	return invokeState(h, before, c, nil)
+}
+
+func invokeState(h handler, before []BeforeHook, c *Context, state StateFactory) (result Response) {
 	defer func() {
 		if failure := recover(); failure != nil {
 			if failure == http.ErrAbortHandler {
@@ -76,7 +65,15 @@ func invoke(h handler, before []BeforeHook, c *Context) (result Response) {
 			}
 			result = Status(http.StatusInternalServerError)
 		}
+		result = c.finalResponse(result)
 	}()
+	if state != nil {
+		value, err := state(c)
+		if err != nil {
+			return Status(http.StatusInternalServerError)
+		}
+		c.ModuleState = value
+	}
 	for _, hook := range before {
 		if response := hook(c); response != nil {
 			return *response

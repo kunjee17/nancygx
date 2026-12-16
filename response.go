@@ -1,6 +1,7 @@
 package nancygx
 
 import (
+	"errors"
 	"net/http"
 	"strconv"
 	"strings"
@@ -43,6 +44,50 @@ func (r Response) WithHeader(name, value string) Response {
 	}
 	r.Header.Add(name, value)
 	return r
+}
+
+// ErrInvalidResponse identifies invalid status or header metadata.
+var ErrInvalidResponse = errors.New("nancygx: invalid response metadata")
+
+// ErrUnsupportedResponse identifies values outside the bounded conversion API.
+var ErrUnsupportedResponse = errors.New("nancygx: unsupported response value")
+
+// Validate checks metadata without changing the response or transport framing.
+func (r Response) Validate() error {
+	if !r.valid() {
+		return ErrInvalidResponse
+	}
+	return nil
+}
+
+// ToResponse converts a bounded value into a validated, independently owned response.
+func ToResponse(value any) (Response, error) {
+	var r Response
+	switch v := value.(type) {
+	case nil:
+	case string:
+		r = Text(v)
+	case []byte:
+		r = Bytes(v)
+	case Response:
+		r = v
+	case *Response:
+		if v == nil {
+			return Response{}, ErrUnsupportedResponse
+		}
+		r = *v
+	default:
+		return Response{}, ErrUnsupportedResponse
+	}
+	if err := r.Validate(); err != nil {
+		return Response{}, err
+	}
+	if r.StatusCode == 0 {
+		r.StatusCode = http.StatusOK
+	}
+	r.Header = r.Header.Clone()
+	r.Body = append([]byte(nil), r.Body...)
+	return r, nil
 }
 
 func (r Response) valid() bool {

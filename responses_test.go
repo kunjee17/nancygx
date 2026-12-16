@@ -3,9 +3,11 @@ package nancygx_test
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strings"
 	"testing"
 
 	nancy "github.com/kunjee17/nancygx"
@@ -127,4 +129,68 @@ func TestContextPreservesStandardCancellation(t *testing.T) {
 	if w.Code != 500 || w.Body.Len() != 0 {
 		t.Fatalf("cancellation = %d %q", w.Code, w.Body.String())
 	}
+}
+
+func TestResponseValidationAndConversion(t *testing.T) {
+	repeated := nancy.Text("hello").WithStatus(202).WithHeader("Set-Cookie", "a").WithHeader("Set-Cookie", "b")
+	for _, tc := range []struct {
+		value             any
+		status            int
+		body, contentType string
+		cookies           []string
+	}{
+		{nil, 200, "", "", nil}, {"hello", 200, "hello", "text/plain; charset=utf-8", nil},
+		{[]byte{0, 255}, 200, string([]byte{0, 255}), "application/octet-stream", nil},
+		{nancy.Response{}, 200, "", "", nil}, {&nancy.Response{}, 200, "", "", nil},
+		{repeated, 202, "hello", "text/plain; charset=utf-8", []string{"a", "b"}},
+		{&repeated, 202, "hello", "text/plain; charset=utf-8", []string{"a", "b"}},
+		{nancy.Status(204), 204, "", "", nil}, {nancy.Status(205), 205, "", "", nil}, {nancy.Status(304), 304, "", "", nil},
+	} {
+		r, e := nancy.ToResponse(tc.value)
+		if e != nil || r.StatusCode != tc.status || string(r.Body) != tc.body || r.Header.Get("Content-Type") != tc.contentType || !reflect.DeepEqual(r.Header.Values("Set-Cookie"), tc.cookies) {
+			t.Fatalf("%T: %+v %v", tc.value, r, e)
+		}
+	}
+	for _, code := range []int{-1, 100, 199, 600} {
+		if e := nancy.Status(code).Validate(); !errors.Is(e, nancy.ErrInvalidResponse) {
+			t.Fatal(code, e)
+		}
+	}
+	for _, v := range []any{1, struct{}{}, (*nancy.Response)(nil)} {
+		if _, e := nancy.ToResponse(v); !errors.Is(e, nancy.ErrUnsupportedResponse) {
+			t.Fatal(v, e)
+		}
+	}
+	original := nancy.Text("hello").WithHeader("Set-Cookie", "a").WithHeader("Set-Cookie", "b")
+	r, e := nancy.ToResponse(original)
+	if e != nil {
+		t.Fatal(e)
+	}
+	r.Body[0] = 'X'
+	r.Header["Set-Cookie"][0] = "X"
+	if string(original.Body) != "hello" || original.Header.Values("Set-Cookie")[0] != "a" {
+		t.Fatal("aliased")
+	}
+	for _, h := range []http.Header{{"bad name": {"secret"}}, {"X": {"secret\n"}}, {"Content-Length": {"-1"}}, {"Content-Length": {"1", "2"}}, {"X": {"a"}, "x": {"b"}}} {
+		if _, e := nancy.ToResponse(nancy.Response{Header: h}); !errors.Is(e, nancy.ErrInvalidResponse) || strings.Contains(e.Error(), "secret") {
+			t.Fatal(e)
+		}
+	}
+}
+
+func ExampleToResponse() {
+	path, err := nancy.ExpandPath("/app", "~/café")
+	if err != nil {
+		panic(err)
+	}
+	header, err := nancy.LinkHeader(nancy.Link{URI: path, Rel: "up"})
+	if err != nil {
+		panic(err)
+	}
+	response, err := nancy.ToResponse(nancy.Text("hello").WithHeader("Link", header))
+	if err != nil {
+		panic(err)
+	}
+	fmt.Println(path, response.StatusCode)
+	// Output: /app/caf%C3%A9 200
 }

@@ -57,3 +57,25 @@ Do not mark either research milestone issue complete from this subset.
   GET 200 with exact hello body/type, HEAD 200 without a body, missing GET 404,
   and POST 405 with `Allow: GET`. The smoke-test process was stopped afterward.
 - No Rust source files, GitHub issues or milestone statuses were changed.
+
+| Nancy 2.0.0 source / fixtures | Go evidence | Adaptation |
+| --- | --- | --- |
+| [Response](https://github.com/NancyFx/Nancy/blob/v2.0.0/src/Nancy/Response.cs), [ToFullPath](https://github.com/NancyFx/Nancy/blob/v2.0.0/src/Nancy/Extensions/ContextExtensions.cs), [HttpLinkFixture](https://github.com/NancyFx/Nancy/blob/v2.0.0/test/Nancy.Tests/Unit/HttpLinkFixture.cs), [HttpLinkBuilderFixture](https://github.com/NancyFx/Nancy/blob/v2.0.0/test/Nancy.Tests/Unit/HttpLinkBuilderFixture.cs), [HttpLinkRelationFixture](https://github.com/NancyFx/Nancy/blob/v2.0.0/test/Nancy.Tests/Unit/HttpLinkRelationFixture.cs) | `TestResponseValidationAndConversion`, `TestExpandPathGolden`, `TestExpandPathRejectsUnsafeInput`, `TestLinkHeaderGoldenAndValidation` | Bounded fallible conversion with owned copies; explicit application base; strict escaping/control/traversal validation and quoted parameter escaping. See core.md. |
+
+## Milestone01 module/catalog and service contracts
+
+Nancy v2.0.0 pin dbdbe9428caea06c17d34a507c9216fe35abadc4:
+[NancyModule](https://github.com/NancyFx/Nancy/blob/v2.0.0/src/Nancy/NancyModule.cs)
+provides ModulePath, Routes and Before;
+[INancyModuleCatalog](https://github.com/NancyFx/Nancy/blob/v2.0.0/src/Nancy/INancyModuleCatalog.cs)
+resolves modules with request context;
+[NancyEngine](https://github.com/NancyFx/Nancy/blob/v2.0.0/src/Nancy/NancyEngine.cs)
+provides the host-independent request boundary. Go adapts type identity/scanning to
+explicit IDs and ordinary exported factories; optional Catalog provides deterministic
+registration. Request state is selected-module-only; full DI/lifecycle remains03.
+
+Evidence: [module contracts](../module_test.go), [external catalogs](../catalog_test.go),
+[fixture](../internal/corefixture/module.go), [native middleware](../examples/middleware/main.go).
+Tests cover snapshot identity/copies, empty duplicate IDs, concurrent factory isolation,
+errors/panics/abort, overrides, cancellation, middleware failure/short circuit, build
+order/replacement and error causes. Synchronous completion is Go readiness.

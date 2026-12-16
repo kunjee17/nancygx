@@ -65,3 +65,17 @@ governs:
 - **Deferred:** Every planned/partial Nancy inventory family still requires its
   implementing issue and executable behavioral evidence; structural verification
   does not assert complete runtime parity.
+
+## 2026-12-16 — Core ownership and acceptance
+
+- **Decision:** Keep immutable registration/Clone snapshots, explicit stable module
+  IDs, synchronous catalog build and one net/http dispatcher. Factory-created
+  request state, Items and materialized response snapshots are request-owned;
+  captured dependencies and override objects remain caller-owned.
+- **Verification:** Public in-memory nancytest contracts and native HTTP tests
+  cover different boundaries. Generated downstream wrappers and plain modules
+  compose with the same identity, state, context and response APIs.
+- **Scope:** `milestone-01.md` audits seven issue contracts. Inventory subtests
+  prove structural specification evidence; planned behavior destinations remain
+  separate. Bind is future04; Param[T] is current. General lifecycle/DI disposal
+  remains03. Exact URI/link differences are recorded in core.md.

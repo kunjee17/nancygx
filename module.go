@@ -1,0 +1,134 @@
+package nancygx
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"net/http"
+	"unicode"
+	"unicode/utf8"
+)
+
+var ErrInvalidModule = errors.New("nancygx: invalid module")
+var ErrDuplicateModule = errors.New("nancygx: duplicate module")
+var ErrInvalidRegistration = errors.New("nancygx: invalid registration")
+
+// ModuleInfo is an independent module metadata snapshot.
+type ModuleInfo struct {
+	ID, Prefix string
+	Routes     []Route
+}
+
+// StateFactory creates fresh mutable state for the selected module request.
+type StateFactory func(*Context) (any, error)
+
+func validID(id string) bool {
+	if id == "" || !utf8.ValidString(id) {
+		return false
+	}
+	for _, r := range id {
+		if unicode.IsSpace(r) || unicode.IsControl(r) {
+			return false
+		}
+	}
+	return true
+}
+func requireID(id string) {
+	if !validID(id) {
+		panic(fmt.Errorf("%w: explicit ID must be nonempty UTF-8 without whitespace or controls", ErrInvalidModule))
+	}
+}
+
+// Clone copies registration metadata; captured application values remain caller-owned.
+func (n *Nancy) Clone() *Nancy {
+	s := *n
+	s.routes = append([]route(nil), n.routes...)
+	s.before = append([]BeforeHook(nil), n.before...)
+	s.modules = make([]ModuleInfo, len(n.modules))
+	for i, m := range n.modules {
+		s.modules[i] = m
+		s.modules[i].Routes = append([]Route(nil), m.Routes...)
+	}
+	return &s
+}
+
+// WithID names only the local module and its earlier and future routes.
+func (n *Nancy) WithID(id string) *Nancy {
+	requireID(id)
+	for _, m := range n.modules {
+		if m.ID == id {
+			panic(fmt.Errorf("%w: %q", ErrDuplicateModule, id))
+		}
+	}
+	s := n.Clone()
+	s.id = id
+	for i := range s.routes {
+		if s.routes[i].local {
+			s.routes[i].ModuleID = id
+		}
+	}
+	return s
+}
+func (n *Nancy) ID() string     { return n.id }
+func (n *Nancy) Prefix() string { return n.prefix }
+func (n *Nancy) Routes() []Route {
+	r := make([]Route, len(n.routes))
+	for i, v := range n.routes {
+		r[i] = v.Route
+	}
+	return r
+}
+func (n *Nancy) Modules() []ModuleInfo {
+	local := ModuleInfo{ID: n.id, Prefix: n.prefix}
+	for _, r := range n.routes {
+		if r.local {
+			local.Routes = append(local.Routes, r.Route)
+		}
+	}
+	out := []ModuleInfo{local}
+	for _, m := range n.modules {
+		m.Routes = append([]Route(nil), m.Routes...)
+		out = append(out, m)
+	}
+	return out
+}
+
+// WithState configures this module without changing independently included modules.
+func (n *Nancy) WithState(f StateFactory) *Nancy {
+	if f == nil {
+		panic(fmt.Errorf("%w: nil state factory", ErrInvalidModule))
+	}
+	s := n.Clone()
+	s.state = f
+	for i := range s.routes {
+		if s.routes[i].local {
+			s.routes[i].state = f
+		}
+	}
+	return s
+}
+
+type stateOverridesKey struct{}
+
+// WithStateOverride copies request metadata. A present nil skips the factory.
+func WithStateOverride(r *http.Request, id string, value any) *http.Request {
+	requireID(id)
+	old, _ := r.Context().Value(stateOverridesKey{}).(map[string]any)
+	next := make(map[string]any, len(old)+1)
+	for k, v := range old {
+		next[k] = v
+	}
+	next[id] = value
+	return r.Clone(context.WithValue(r.Context(), stateOverridesKey{}, next))
+}
+func invokeWithState(r *route, c *Context) Response {
+	f := r.state
+	if r.ModuleID != "" {
+		overrides, _ := c.Request.Context().Value(stateOverridesKey{}).(map[string]any)
+		if value, ok := overrides[r.ModuleID]; ok {
+			c.ModuleState = value
+			f = nil
+		}
+	}
+	return invokeState(r.handler, r.before, c, f)
+}

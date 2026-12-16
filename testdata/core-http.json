@@ -1,0 +1,116 @@
+[
+  {
+    "name": "unicode",
+    "method": "GET",
+    "target": "/hello/caf%C3%A9",
+    "status": 200,
+    "headers": {
+      "Content-Length": [
+        "11"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ]
+    },
+    "body": "hello café"
+  },
+  {
+    "name": "malformed",
+    "method": "GET",
+    "target": "/hello/%FF",
+    "status": 400,
+    "headers": {
+      "Content-Length": [
+        "12"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ]
+    },
+    "body": "Bad request\n"
+  },
+  {
+    "name": "missing",
+    "method": "GET",
+    "target": "/missing",
+    "status": 404,
+    "headers": {
+      "Content-Length": [
+        "10"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ]
+    },
+    "body": "Not found\n"
+  },
+  {
+    "name": "method",
+    "method": "POST",
+    "target": "/hello/name",
+    "status": 405,
+    "headers": {
+      "Content-Length": [
+        "19"
+      ],
+      "Allow": [
+        "GET"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ]
+    },
+    "body": "Method not allowed\n"
+  },
+  {
+    "name": "head",
+    "method": "HEAD",
+    "target": "/hello/name",
+    "status": 200,
+    "headers": {
+      "Content-Length": [
+        "10"
+      ],
+      "Content-Type": [
+        "text/plain; charset=utf-8"
+      ]
+    },
+    "body": ""
+  },
+  {
+    "name": "before",
+    "method": "GET",
+    "target": "/blocked",
+    "status": 403,
+    "headers": {
+      "Content-Length": [
+        "0"
+      ]
+    },
+    "body": ""
+  },
+  {
+    "name": "panic",
+    "method": "GET",
+    "target": "/panic",
+    "status": 500,
+    "headers": {
+      "Content-Length": [
+        "0"
+      ]
+    },
+    "body": ""
+  },
+  {
+    "name": "error",
+    "method": "GET",
+    "target": "/error",
+    "status": 500,
+    "headers": {
+      "Content-Length": [
+        "0"
+      ]
+    },
+    "body": ""
+  }
+]
