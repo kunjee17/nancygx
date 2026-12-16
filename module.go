@@ -43,6 +43,7 @@ func requireID(id string) {
 func (n *Nancy) Clone() *Nancy {
 	s := *n
 	s.routes = append([]route(nil), n.routes...)
+	s.includedOwners = append([]routingOwner(nil), n.includedOwners...)
 	s.before = append([]BeforeHook(nil), n.before...)
 	s.modules = make([]ModuleInfo, len(n.modules))
 	for i, m := range n.modules {
@@ -55,6 +56,9 @@ func (n *Nancy) Clone() *Nancy {
 // WithID names only the local module and its earlier and future routes.
 func (n *Nancy) WithID(id string) *Nancy {
 	requireID(id)
+	if id == n.id {
+		return n.Clone()
+	}
 	for _, m := range n.modules {
 		if m.ID == id {
 			panic(fmt.Errorf("%w: %q", ErrDuplicateModule, id))
@@ -62,11 +66,20 @@ func (n *Nancy) WithID(id string) *Nancy {
 	}
 	s := n.Clone()
 	s.id = id
+	s.providers = append([]MetadataModule(nil), n.providers...)
+	for i := range s.providers {
+		if s.providers[i].ModuleID == n.id {
+			s.providers[i].ModuleID = id
+		}
+	}
 	for i := range s.routes {
 		if s.routes[i].local {
 			s.routes[i].ModuleID = id
+			s.routes[i].Metadata = s.routes[i].baseMetadata
+			s.compileMetadata(&s.routes[i], s.providers)
 		}
 	}
+	s.rebuildRouting()
 	return s
 }
 func (n *Nancy) ID() string     { return n.id }
@@ -86,8 +99,13 @@ func (n *Nancy) Modules() []ModuleInfo {
 		}
 	}
 	out := []ModuleInfo{local}
-	for _, m := range n.modules {
-		m.Routes = append([]Route(nil), m.Routes...)
+	for i, m := range n.modules {
+		m.Routes = nil
+		for _, r := range n.routes {
+			if !r.local && r.ModuleID == m.ID && r.Module == m.Prefix && (m.ID != "" || r.owner == n.includedOwners[i].origin) {
+				m.Routes = append(m.Routes, r.Route)
+			}
+		}
 		out = append(out, m)
 	}
 	return out

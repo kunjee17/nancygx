@@ -79,3 +79,27 @@ governs:
   prove structural specification evidence; planned behavior destinations remain
   separate. Bind is future04; Param[T] is current. General lifecycle/DI disposal
   remains03. Exact URI/link differences are recorded in core.md.
+
+## 2026-12-16 — Milestone02 routing and metadata
+
+- **Decision:** Preserve strict escaped structural routing by default; explicit
+  NancyPath, IgnoreCase and AllowOverlaps select compatibility policies. Use Go
+  RE2 compiled at registration with documented .NET syntax differences and bounded
+  route/path/state work. Typed constraints preserve numeric precision with Decimal,
+  GUID and Version adapters; dates use deterministic formats rather than ambient
+  culture. Application owners follow root-first declaration order independently
+  of route insertion order.
+- **Literal policy:** Pinned RouteCache and DefaultRouteSegmentExtractor preserve
+  declarations as path data; LiteralNode compares them directly.
+  DefaultRouteResolver decodes requests with form-style plus conversion. NancyPath
+  therefore keeps declaration `+` literal and requires request `%2B` to match it.
+  Pure and composite literals share this policy. Composite fragments select decoded
+  or strict representation before regexp quoting; assembled regex is never decoded.
+  This corrects the earlier pure-literal plus normalization bug.
+- **Ownership:** Immutable method buckets and compiled patterns refer to current
+  snapshot route indexes. Exact typed metadata uses a private immutable pointer
+  store so Route stays comparable. Named metadata factories compile at registration;
+  explicit module IDs replace assembly scanning. Caller objects remain caller-owned.
+- **Verification and limits:** docs/milestone-02.md records source, tests and shared
+  serial quality gates. Unsupported regex constructs fail startup. Metadata does
+  not imply negotiation/return-type parity, and no whole Nancy parity is claimed.

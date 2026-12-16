@@ -10,5 +10,6 @@ Generated from each doc's `governs:` frontmatter. Do not hand-edit the block bel
 | `core.md` | `context.go`, `values.go`, `handler.go`, `nancy.go`, `response.go`, `url.go`, `link.go`, `module.go`, `catalog.go` | `public-api`, `request-state` | source | — |
 | `decisions.md` | — | `decisions` | source | — |
 | `product.md` | — | `product` | ask | — |
+| `routing.md` | `routing*.go`, `testdata/routing-syntax.json` | `route-grammar`, `path-security`, `matching` | source | — |
 
 <!-- END GENERATED -->

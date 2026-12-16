@@ -208,7 +208,7 @@ func TestCaptureAndHookDeclarationsFailAtRegistration(t *testing.T) {
 		},
 		"nil hook": func() { nancy.New("/").Before(nil) },
 	}
-	for _, path := range []string{"/{name", "/name}", "/{}", "/{1name}", "/{name}/{name}", "/{name:int}", "/{name?}", "/{name*}", "/{file}.{ext}", "/prefix{name}"} {
+	for _, path := range []string{"/{name", "/name}", "/{}", "/{1name}", "/{name}/{name}", "/{name:unknown}", "/{name??}", "/{name**}", "/{file}.{file}", "/prefix{name"} {
 		cases[path] = func() { nancy.New("/").Get(path, func() string { return "" }) }
 	}
 	for name, call := range cases {

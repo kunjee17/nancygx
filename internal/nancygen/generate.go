@@ -273,8 +273,8 @@ func (s *scanner) methods() error {
 					return err
 				}
 				captures := make(map[string]bool)
-				for _, part := range strings.Split(item.path, "/") {
-					if strings.HasPrefix(part, "{") {
+				for _, part := range strings.Split(strings.TrimSuffix(m.prefix, "/")+item.path, "/") {
+					if strings.HasPrefix(part, "{") && strings.HasSuffix(part, "}") && !strings.ContainsAny(part[1:len(part)-1], "{}?*:()") {
 						captures[part[1:len(part)-1]] = true
 					}
 				}

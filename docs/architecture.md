@@ -90,3 +90,27 @@ dispatch; arbitrary application objects remain caller-owned.
 Milestone01 criterion evidence and Go adaptations live in `milestone-01.md`.
 Optional generation and public test helpers compose with the root dispatcher;
 request-state factories run after selected captures and before module hooks.
+
+Route syntax compilation and bounded matching are in `routing_pattern.go` and
+`routing_match.go`; request escaped/decoded segmentation stays in `routing.go`.
+The dispatcher consumes a single private routeMatch containing request-owned params,
+length and score. See `routing.md` for strict paths and regex adaptations.
+
+Constraint registry compilation and built-ins are separated across
+`routing_constraint*.go`; `routeMatch` also carries a request-owned typed value
+dictionary. Constraint callbacks run during matching, before winner state/hooks.
+See `routing.md` for numeric/culture adaptations and callback ownership.
+
+
+Task3 routing selection/configuration is in routing_selection.go,
+routing_config.go and routing_extensions.go. Immutable method buckets reference
+current snapshot route indexes, so hook/state updates never stale handler state.
+No global or request-result route cache exists; constraints stay compiled module
+locally. Public match/resolve contracts expose owned candidate captures without
+handler replacement. See routing.md for policy and ownership contracts.
+
+Milestone02 adds immutable typed route metadata: route options and named factories
+associated with explicit module IDs compile into private exact-type stores.
+Caches refer to snapshot route indexes; inspection, dispatch and extension candidates
+share template metadata without factory execution. Caller metadata objects retain
+caller ownership. See docs/milestone-02.md for acceptance and documented adaptations.
