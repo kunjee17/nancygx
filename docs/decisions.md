@@ -1,0 +1,49 @@
+---
+governs:
+  paths: []
+  shapes: [decisions]
+  verify: source
+---
+
+# Decisions
+
+## 2026-12-16 — Standard Go foundations and Nancy-shaped modules
+
+- **Context:** The user prioritized Nancy's ergonomic API and asked to compare the
+  Tokio/Tower roles against Go before implementing.
+- **Decision:** Use the Go runtime and net/http boundary, with ordinary plain-return
+  handlers, immutable module registration, module-local Before hooks and explicit
+  dependencies captured in closures. Keep Task as the selected local runner.
+- **Placement:** Root runtime, `examples/`, `Taskfile.yml`; see comparison/parity docs.
+- **Rejected:** Importing a complete existing Go framework as the public/runtime API.
+- **Deferred:** Full Nancy parity, complete pipeline semantics, performance claims.
+
+## 2026-12-16 — Optional Go generation
+
+- **Context:** The user requested an optional macro-style API while retaining the builder.
+- **Decision:** Parse annotated Go structs/methods and generate ordinary `.Module()`
+  registration wrappers over the current runtime. Keep output checked in and add
+  a nonmutating stale-output check. Use only standard-library parser/AST tools.
+- **Placement:** `cmd/nancygen`, `internal/nancygen`, `examples/generated`.
+- **Rejected:** A new runtime dispatcher or standalone custom route language for this slice.
+- **Deferred:** Arbitrary types, aliases, typed conversion, build-specific annotations.
+
+## 2026-12-16 — Milestone branches and review evidence
+
+- **Context:** The user asked for one merge/cleanup of the baseline, followed by one
+  branch per milestone so each milestone can be closed together.
+- **Decision:** Keep future milestone work together, require its acceptance evidence,
+  run checks before merging, and clean only branches verified merged. Research
+  issues remain open until their broader criteria are fulfilled.
+- **Placement:** Workflow in `architecture.md`; GitHub Actions in `.github/workflows/`.
+- **Rejected:** Closing research/parity milestones on this prototype alone.
+- **Deferred:** Pre-commit behavior and cold-build constraints are not recorded.
+
+## 2026-12-16 — Temporary plans and documentation manifest
+
+- **Context:** The installed vibe-architect workflow requires a governing-doc manifest.
+  No prior tracked/ignored superpowers plan convention exists; repository visibility
+  is public and the current work is an unreleased prototype.
+- **Decision:** Ignore temporary `docs/superpowers/` artifacts; track durable product,
+  architecture and decision docs with a generated `docs/MANIFEST.md`.
+- **Rejected:** Treating temporary planning artifacts as authoritative architecture.
