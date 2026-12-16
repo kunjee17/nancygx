@@ -13,10 +13,12 @@ type BeforeHook func(*Context) *Response
 // Route describes a selected route, independently of the request method. For
 // example, an automatic HEAD request selects a GET route.
 type Route struct {
-	Method   string
-	Path     string
-	Module   string
-	ModuleID string
+	Name, Description string
+	Metadata          RouteMetadata
+	Method            string
+	Path              string
+	Module            string
+	ModuleID          string
 }
 
 type handler func(*Context) (Response, error)

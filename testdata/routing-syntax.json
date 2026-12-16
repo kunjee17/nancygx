@@ -1,0 +1,7 @@
+[
+ {"Pattern":"/a/{x?}/end","Path":"/a/end","Params":{},"Match":true},
+ {"Pattern":"/a/{x?default}/end","Path":"/a/end","Params":{"x":"default"},"Match":true},
+ {"Pattern":"/{a}.{b}","Path":"/caf%C3%A9.txt","Params":{"a":"café","b":"txt"},"Match":true},
+ {"Pattern":"/g/{x*}/end","Path":"/g/end","Match":false},
+ {"Pattern":"/g/{x*}/end","Path":"/g/a%2Fb/end","Params":{"x":"a/b"},"Match":true}
+]

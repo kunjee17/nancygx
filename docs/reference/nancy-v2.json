@@ -552,7 +552,7 @@
       "title": "Implement module-scoped literal routes and HTTP verbs",
       "issue": 9,
       "owner": "routing",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing"
       ],
@@ -570,10 +570,10 @@
         "Keep the original hello-world behavior as a regression test"
       ],
       "target": {
-        "file": "modules_test.go",
-        "name": "TestLiteralPathsAreExactAndQueriesDoNotAffectMatching"
+        "file": "routing_public_test.go",
+        "name": "TestAllHTTPVerbConveniences"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
@@ -585,7 +585,7 @@
       "title": "Capture route parameters and decode paths safely",
       "issue": 10,
       "owner": "routing",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/CaptureNode.cs"
       ],
@@ -606,7 +606,7 @@
         "file": "greetings_test.go",
         "name": "TestParametersAreDecodedOnceAfterRouteMatching"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteSegmentExtractorFixture.cs"
@@ -618,7 +618,7 @@
       "title": "Support optional route captures and default values",
       "issue": 11,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/OptionalCaptureNode.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/CaptureNodeWithDefaultValue.cs"
@@ -637,10 +637,10 @@
         "Reject invalid optional/default syntax and lock selection behavior with golden cases"
       ],
       "target": {
-        "file": "parity/optional_test.go",
-        "name": "TestOptional"
+        "file": "routing_patterns_test.go",
+        "name": "TestNancyRouteSyntaxFromTaggedFixtures"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
       ],
@@ -651,7 +651,7 @@
       "title": "Implement greedy route captures",
       "issue": 12,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/GreedyCaptureNode.cs"
       ],
@@ -669,10 +669,10 @@
         "Verify literal and constrained alternatives win according to the routing specification"
       ],
       "target": {
-        "file": "parity/greedy_test.go",
-        "name": "TestGreedy"
+        "file": "routing_patterns_test.go",
+        "name": "TestGreedyCapturesRequireContentAndPreserveSuffix"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
       ],
@@ -683,7 +683,7 @@
       "title": "Implement regex and composite route segments",
       "issue": 13,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/RegExNode.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/GreedyRegExCaptureNode.cs",
@@ -703,10 +703,10 @@
         "Include adversarial long-path and pattern tests and cross-check selected 2.x fixtures"
       ],
       "target": {
-        "file": "parity/regex_test.go",
-        "name": "TestRegex"
+        "file": "routing_patterns_test.go",
+        "name": "TestRegexAndPatternValidation"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
       ],
@@ -717,7 +717,7 @@
       "title": "Implement built-in and custom route constraints",
       "issue": 80,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Constraints",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing"
@@ -736,10 +736,10 @@
         "Verify a custom constraint changes route selection and propagates its converted value"
       ],
       "target": {
-        "file": "parity/constraints_test.go",
-        "name": "TestConstraints"
+        "file": "routing_constraints_test.go",
+        "name": "TestBuiltInRouteConstraintsFromTaggedFixtures"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteResolverFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs"
@@ -751,7 +751,7 @@
       "title": "Specify route scoring, predicates and ambiguity handling",
       "issue": 79,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRouteResolver.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs"
@@ -770,10 +770,10 @@
         "Assert results are stable across application rebuilds and module registrations"
       ],
       "target": {
-        "file": "parity/selection_test.go",
-        "name": "TestSelection"
+        "file": "routing_selection_test.go",
+        "name": "TestConditionalSelection"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
@@ -785,7 +785,7 @@
       "title": "Implement automatic HEAD, OPTIONS and Allow behavior",
       "issue": 78,
       "owner": "routing",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HeadResponse.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/OptionsRoute.cs",
@@ -808,7 +808,7 @@
         "file": "methods_test.go",
         "name": "TestOptionsAnd405AdvertiseDeclaredMethodsAcrossModules"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HeadResponseFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyOptionsFixture.cs",
@@ -821,7 +821,7 @@
       "title": "Expose routing configuration and replaceable resolver components",
       "issue": 77,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/RouteConfiguration.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/IRouteResolver.cs",
@@ -841,10 +841,10 @@
         "Assert route caches do not leak between independently configured applications"
       ],
       "target": {
-        "file": "parity/routeconfig_test.go",
-        "name": "TestRouteconfig"
+        "file": "routing_selection_test.go",
+        "name": "TestRoutingMethodConditionsAndCache"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRequestDispatcherFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
@@ -856,7 +856,7 @@
       "title": "Implement route descriptions and metadata modules",
       "issue": 76,
       "owner": "routing",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Metadata.Modules",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/RouteDescription.cs",
@@ -878,10 +878,10 @@
         "Assert instrumentation sees route templates rather than unbounded concrete paths"
       ],
       "target": {
-        "file": "parity/metadata_test.go",
-        "name": "TestMetadata"
+        "file": "routing_metadata_test.go",
+        "name": "TestRouteMetadataAndDescriptions"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Milestone02 Go contract, source adaptations and complete acceptance mapping: docs/milestone-02.md. No whole Nancy parity claim.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Metadata.Modules.Tests/MetadataModuleRouteMetadataProviderFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/RouteDescriptionFixture.cs"

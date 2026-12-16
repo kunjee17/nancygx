@@ -232,3 +232,8 @@ Core identity, request-owned values/state, response helpers and the public
 `nancytest` client are documented in [core](docs/core.md) and
 [testing](docs/testing.md). [Milestone01 acceptance](docs/milestone-01.md) maps
 the seven scoped issues to executable evidence and remaining boundaries.
+
+Routing supports typed constraints, optional/default/greedy and regex captures,
+conditions, policy configuration and immutable typed route metadata. See
+[the routing contract](docs/routing.md), [runnable metadata example](examples/routing/main.go)
+and [milestone02 acceptance evidence](docs/milestone-02.md).

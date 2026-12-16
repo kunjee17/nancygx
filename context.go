@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	"net/url"
+	"reflect"
 	"strings"
 	"unicode/utf8"
 )
@@ -15,6 +16,7 @@ type Context struct {
 	Request     *http.Request
 	Route       Route
 	Params      map[string]string
+	RouteValues Dictionary
 	Items       Dictionary
 	Response    *Response
 	rawURI      string
@@ -27,7 +29,11 @@ func newContext(request *http.Request, route Route, params map[string]string) *C
 		uri = request.URL.RequestURI()
 	}
 	_, query, _ := strings.Cut(uri, "?")
-	return &Context{Request: request, Route: route, Params: params, Items: make(Dictionary), rawURI: uri, rawQuery: query}
+	values := make(Dictionary, len(params))
+	for k, v := range params {
+		values[k] = v
+	}
+	return &Context{RouteValues: values, Request: request, Route: route, Params: params, Items: make(Dictionary), rawURI: uri, rawQuery: query}
 }
 
 // Param returns a decoded route capture and its presence.
@@ -36,6 +42,19 @@ func (c *Context) Param(name string) (string, bool) { v, ok := c.Params[name]; r
 // Param converts a route capture while preserving missing-value errors.
 func Param[T any](c *Context, name string) (T, error) {
 	v, ok := c.Param(name)
+	var zero T
+	if stringTarget := reflect.TypeFor[T]().Kind() == reflect.String; stringTarget {
+		return Convert[T](Value{v, ok})
+	}
+	if typed, present := c.RouteValues[name]; present {
+		if typed == nil {
+			return zero, ErrNullValue
+		}
+		if result, assignable := typed.(T); assignable {
+			return result, nil
+		}
+		return Convert[T](ValueOf(typed))
+	}
 	return Convert[T](Value{v, ok})
 }
 

@@ -185,3 +185,25 @@ func TestGenerated(t *testing.T) {
 		t.Fatalf("generated fixture failed: %v\n%s", err, output)
 	}
 }
+
+func TestBasicPrefixCaptureBinding(t *testing.T) {
+	dir := t.TempDir()
+	source := strings.Replace(moduleSource, "module /hello", "module /hello/{owner}", 1)
+	source = strings.Replace(source, "Hello(name string)", "Hello(owner, name string)", 1)
+	writeSource(t, dir, "demo.go", source)
+	generated, err := Generate(dir)
+	if err != nil || !bytes.Contains(generated, []byte(`c.Params["owner"]`)) {
+		t.Fatalf("prefix binding: %s %v", generated, err)
+	}
+}
+
+func TestContextMethodsUseRuntimeGrammar(t *testing.T) {
+	for _, pattern := range []string{"/{name:int}", "/{name:datetime(yyyy-MM-dd)}", "/{file:alpha}.{ext:length(3)}", "/{name?default}", "/{name*}/end", "/{file}.{ext}", "/(?<name>[a-z]+)", "/^(?<name>a/b)$"} {
+		dir := t.TempDir()
+		source := "package demo\nimport n \"github.com/kunjee17/nancygx\"\n//nancy:module /hello\ntype Demo struct{}\n//nancy:get " + pattern + "\nfunc(d *Demo) Hello(c *n.Context) string {return c.Params[\"name\"]}\n"
+		writeSource(t, dir, "demo.go", source)
+		if _, err := Generate(dir); err != nil {
+			t.Errorf("%s: %v", pattern, err)
+		}
+	}
+}

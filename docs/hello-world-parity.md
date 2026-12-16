@@ -15,7 +15,7 @@ This is a scoped regression map, not the complete feature-to-test manifest.
 | `modules.rs`: closure state, no registration-time calls, clone isolation | `TestRegistrationDoesNotInvokeHandlersAndSnapshotsAreIsolated` | Returned immutable snapshots replace Rust clone-and-extend. |
 | `modules.rs`: rejected requests, empty module | `TestRejectedRequestsDoNotInvokeHandlers` | No route handler is invoked for 404/405. |
 | `modules.rs`: standard middleware | `TestStandardMiddlewareComposesWithModules` | Standard Go middleware replaces Tower response layers. |
-| `modules.rs`: invalid/duplicate declarations | `TestInvalidDeclarationsFailBeforeServing` | Startup panics for unsupported declarations. Basic named captures are now supported; other capture forms remain deferred. |
+| `modules.rs`: invalid/duplicate declarations | `TestInvalidDeclarationsFailBeforeServing` | Startup panics for unsupported declarations. Named, optional/default, greedy, composite and regex captures are supported; typed constraints, length/score ranking and predicates are implemented. See routing.md. |
 | `responses.rs`: text/bytes/explicit response conversion | `TestResponseConversionSignatures`, `TestExplicitResponsesPreserveHeadersWithoutMutatingSharedResults` | Supported Go handler signatures are deliberately bounded; custom model conversion deferred. |
 | `responses.rs`: fallible handlers and safe errors | `TestErrorsAndPanicsDoNotExposeSecrets` | Go errors map to empty 500. Recovery is scoped to the invoked handler, not detached goroutines or arbitrary outer middleware. |
 | `responses.rs`: bodyless statuses and invalid metadata | `TestBodylessResponsesAndInvalidMetadata` | 204/205/304 checked; final informational response results rejected rather than treated as completed HTTP responses. |
@@ -79,3 +79,24 @@ Evidence: [module contracts](../module_test.go), [external catalogs](../catalog_
 Tests cover snapshot identity/copies, empty duplicate IDs, concurrent factory isolation,
 errors/panics/abort, overrides, cancellation, middleware failure/short circuit, build
 order/replacement and error causes. Synchronous completion is Go readiness.
+
+Current route syntax evidence: `routing.md`, `routing_patterns_test.go`,
+`routing_public_test.go`, `testdata/routing-syntax.json`. HTTP verb conveniences
+and captured prefixes use the same dispatcher. Typed constraints and full
+length/score/module/local ranking with predicates are implemented in milestone02;
+see the milestone02 acceptance audit for the complete scoped evidence.
+
+
+Tagged MatchResult.CompareTo and DefaultRouteResolver ranking/condition
+behavior is covered by TestDirectMatchRanks, TestConditionalSelection,
+TestOwnerTieRootFirst and TestPredicateErrorsAndIsolation. Source
+RouteResolverTrie/RouteCache/StaticConfiguration behavior is adapted to immutable
+Go application policy in TestRoutingPoliciesPublic, TestRoutingMethodConditionsAndCache,
+TestPublicRoutingCallbacks and TestMatcherOwnershipAndValidation. Cross-module ties
+have explicit stable root/include order; Go methods use exact case rather than
+source OrdinalIgnoreCase. NancyPath is opt-in; default strict paths remain preserved.
+
+Native/public host mounting evidence: `routing_mount_public_test.go`,
+`TestMountedRoutingPublicAndNativeHTTP`, verifies http.StripPrefix with New(prefix),
+independent includes, ExpandPath, strict/Nancy policy, captures, original metadata,
+missing-prefix host404 and complete response status/body/header assertions.
