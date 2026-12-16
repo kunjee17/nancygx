@@ -12,15 +12,20 @@ import (
 // Context contains original request metadata and request-owned extension/response state.
 // Request.Context carries cancellation. Application objects remain caller-owned.
 type Context struct {
-	ModuleState any
-	Request     *http.Request
-	Route       Route
-	Params      map[string]string
-	RouteValues Dictionary
-	Items       Dictionary
-	Response    *Response
-	rawURI      string
-	rawQuery    string
+	errorAttempt  bool
+	scope         *requestScope
+	failure       error
+	failureStage  string
+	configuration ConfigurationSource
+	ModuleState   any
+	Request       *http.Request
+	Route         Route
+	Params        map[string]string
+	RouteValues   Dictionary
+	Items         Dictionary
+	Response      *Response
+	rawURI        string
+	rawQuery      string
 }
 
 func newContext(request *http.Request, route Route, params map[string]string) *Context {
@@ -67,6 +72,13 @@ func (c *Context) RawQuery() string { return c.rawQuery }
 // Query decodes once, preserves repetitions and returns no partial data on errors.
 // It never reads the request body. Each call returns a new map and slices.
 func (c *Context) Query() (Dictionary, error) {
+	limit := DefaultRequestConfig().ParameterLimit
+	if config, e := Config[RequestConfig](c); e == nil {
+		limit = config.ParameterLimit
+	}
+	if queryPairLimitExceeded(c.rawQuery, limit) {
+		return nil, ErrParameterLimit
+	}
 	values, err := url.ParseQuery(c.rawQuery)
 	if err != nil {
 		return nil, errors.New("nancygx: malformed query")
@@ -103,4 +115,29 @@ func (c *Context) finalResponse(r Response) Response {
 	r = owned
 	c.Response = &r
 	return r
+}
+
+// ErrParameterLimit reports an encoded query exceeding the application limit.
+var ErrParameterLimit = errors.New("nancygx: query parameter limit exceeded")
+
+func queryPairLimitExceeded(raw string, limit int) bool {
+	count := 0
+	for raw != "" {
+		var field string
+		field, raw, _ = strings.Cut(raw, "&")
+		if field != "" {
+			count++
+			if count > limit {
+				return true
+			}
+		}
+	}
+	return false
+}
+func (n *Nancy) newContext(request *http.Request, route Route, params map[string]string) *Context {
+	c := newContext(request, route, params)
+	base, _ := request.Context().Value(executionKey{}).(*Context)
+	candidateContext(base, c)
+	c.configuration = n
+	return c
 }

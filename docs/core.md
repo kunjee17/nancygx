@@ -48,7 +48,7 @@ Tests: `TestValuesDistinguishPresenceAndMultiplicity`,
 `TestValueConversionsRejectInvalidAndOverflow`, `TestPrimitiveConversionBoundaries`,
 `TestQueryErrorsAndRawURLPreservation`, `TestQueryFallbackAndOwnership`, and
 `TestRequestContextConcurrentIsolation`. Body binding, general model conversion,
-broader lifecycle pipelines remain later work.
+lifecycle pipelines are documented in pipelines.md.
 
 ## Responses and references
 
@@ -135,10 +135,17 @@ fail. Errors name the registration and preserve causes for errors.Is. Declaratio
 validation panics with ErrInvalidModule, ErrDuplicateModule or
 ErrInvalidRegistration. Build converts declaration/factory panics to errors.
 
-Successful synchronous registration/build is readiness: Nancy is immediately a
+Without application startup hooks, successful synchronous registration is readiness: Nancy is immediately a
 standard http.Handler, without a poll method or second dispatcher. Registration
 snapshots can be concurrently reused; captured shared dependencies must be
 caller-synchronized. Standard middleware owns admission, short circuits and its
-own failures. Full DI scopes, disposal and startup/shutdown belong milestone03;
-Nancy does not dispose state or captured resources. See examples/middleware and
+own failures. Explicit application/request cleanup and startup/shutdown are described in lifecycle.md.
+Managed scopes are documented in lifecycle.md; Nancy does not implicitly dispose legacy state or captured resources. See examples/middleware and
 internal/corefixture for native middleware and external exported factories.
+
+Named application/module pipelines and native module middleware use the single request
+execution context and finalizer. See [pipelines.md](pipelines.md) for ordering, bounded
+error/status handling, writer capabilities and constructor ownership.
+
+Optional bounded admission and cooperative request budgets belong to Application;
+see [lifecycle.md](lifecycle.md). Zero policy preserves ordinary bare Nancy dispatch.

@@ -139,14 +139,21 @@ func WithStateOverride(r *http.Request, id string, value any) *http.Request {
 	next[id] = value
 	return r.Clone(context.WithValue(r.Context(), stateOverridesKey{}, next))
 }
-func invokeWithState(r *route, c *Context) Response {
-	f := r.state
-	if r.ModuleID != "" {
-		overrides, _ := c.Request.Context().Value(stateOverridesKey{}).(map[string]any)
-		if value, ok := overrides[r.ModuleID]; ok {
-			c.ModuleState = value
-			f = nil
-		}
+
+// ManagedStateFactory returns selected module state and its explicit cleanup.
+type ManagedStateFactory func(*Context) (any, Cleanup, error)
+
+func (n *Nancy) WithManagedState(f ManagedStateFactory) *Nancy {
+	if f == nil {
+		panic(ErrInvalidModule)
 	}
-	return invokeState(r.handler, r.before, c, f)
+	return n.WithState(func(c *Context) (any, error) {
+		v, cleanup, err := f(c)
+		if cleanup != nil {
+			if e := c.DeferCleanup(cleanup); e != nil {
+				err = errors.Join(err, e, safeLifecycle(func() error { return cleanup(c.Request.Context()) }))
+			}
+		}
+		return v, err
+	})
 }

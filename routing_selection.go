@@ -32,7 +32,7 @@ func (n *Nancy) candidateMatch(request *http.Request, e cachedRoute, path []path
 		return next()
 	}
 	r := n.routes[e.index]
-	m, ok, err = n.matcher(newContext(request, r.Route, make(map[string]string)), r.Route, next)
+	m, ok, err = n.matcher(n.newContext(request, r.Route, make(map[string]string)), r.Route, next)
 	if err == http.ErrAbortHandler {
 		panic(err)
 	}
@@ -76,7 +76,7 @@ func (n *Nancy) choose(request *http.Request, candidates []selectionCandidate) (
 			for i, v := range candidates {
 				public[i] = RouteCandidate{n.routes[v.entry.index].Route, copyMatch(v.match)}
 			}
-			index, err = n.resolver(newContext(request, Route{}, make(map[string]string)), public)
+			index, err = n.resolver(n.newContext(request, Route{}, make(map[string]string)), public)
 			if err == http.ErrAbortHandler {
 				panic(err)
 			}
@@ -93,7 +93,7 @@ func (n *Nancy) choose(request *http.Request, candidates []selectionCandidate) (
 		v := candidates[index]
 		r := &n.routes[v.entry.index]
 		m := copyMatch(v.match)
-		ctx := newContext(request, r.Route, m.Params)
+		ctx := n.newContext(request, r.Route, m.Params)
 		ctx.RouteValues = m.Values
 		if r.predicate != nil {
 			ok, e := r.predicate(ctx)
@@ -130,42 +130,47 @@ func (n *Nancy) routingPath(request *http.Request) ([]pathSegment, bool) {
 	return out, true
 }
 func (n *Nancy) serveRouting(w http.ResponseWriter, request *http.Request) {
-	path, valid := n.routingPath(request)
+	_, valid := n.routingPath(request)
+	c := n.newContext(request, Route{}, make(map[string]string))
+	c.scope = &requestScope{}
+	a, _ := request.Context().Value(applicationKey{}).(*Application)
+	c.scope.dependencies = &Scope{app: a, request: c, ctx: request.Context(), cache: &dependencyCache{}}
 	if !valid {
-		writeResponse(w, request.Method, Text("Bad request\n").WithStatus(400))
+		writeResponse(w, request.Method, c.finalResponse(Text("Bad request\n").WithStatus(400)))
 		return
 	}
-	method := request.Method
-	if method == http.MethodHead && !n.explicitHead {
-		method = http.MethodGet
-	}
-	candidates, err := n.candidates(request, method, path)
-	if err != nil {
-		writeResponse(w, request.Method, Status(500))
-		return
-	}
-	if len(candidates) > 0 {
-		r, c, e := n.choose(request, candidates)
-		if e != nil {
-			writeResponse(w, request.Method, Status(500))
-			return
+	finished := false
+	finish := func() {
+		if !finished {
+			finished = true
+			n.finishRequest(c)
 		}
+	}
+	defer finish()
+	r, after := n.executeRequest(c)
+	next := moduleNext(func(writer http.ResponseWriter, req *http.Request) {
+		c.Request = req
+		c.scope.dependencies.ctx = req.Context()
 		if r != nil {
-			writeResponse(w, request.Method, invokeWithState(r, c))
-			return
+			after = n.moduleExecution(r, c)
 		}
-		writeResponse(w, request.Method, Text("Not found\n").WithStatus(404))
-		return
+		n.completeResponse(c, after)
+		response := *c.Response
+		finish()
+		writeResponse(writer, c.Request.Method, response)
+	})
+	if r == nil {
+		next(w, c.Request)
+	} else {
+		runModuleChain(r.chain, w, c.Request, next)
 	}
-	n.methodResponse(w, request, path)
 }
-func (n *Nancy) methodResponse(w http.ResponseWriter, request *http.Request, path []pathSegment) {
+func (n *Nancy) methodResponse(request *http.Request, path []pathSegment) (Response, error) {
 	var allowed []string
 	for method := range n.cache.methods {
 		matches, err := n.candidates(request, method, path)
 		if err != nil {
-			writeResponse(w, request.Method, Status(500))
-			return
+			return Status(500), err
 		}
 		if len(matches) > 0 {
 			allowed = append(allowed, method)
@@ -174,12 +179,10 @@ func (n *Nancy) methodResponse(w http.ResponseWriter, request *http.Request, pat
 	sort.Strings(allowed)
 	allow := strings.Join(allowed, ", ")
 	if request.Method == http.MethodOptions {
-		writeResponse(w, request.Method, Status(200).WithHeader("Allow", allow))
-		return
+		return Status(200).WithHeader("Allow", allow), nil
 	}
 	if len(allowed) > 0 && !n.disableMethodNotAllowed {
-		writeResponse(w, request.Method, Text("Method not allowed\n").WithStatus(405).WithHeader("Allow", allow))
-		return
+		return Text("Method not allowed\n").WithStatus(405).WithHeader("Allow", allow), nil
 	}
-	writeResponse(w, request.Method, Text("Not found\n").WithStatus(404))
+	return Text("Not found\n").WithStatus(404), nil
 }

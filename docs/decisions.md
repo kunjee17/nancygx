@@ -103,3 +103,16 @@ governs:
 - **Verification and limits:** docs/milestone-02.md records source, tests and shared
   serial quality gates. Unsupported regex constructs fail startup. Metadata does
   not imply negotiation/return-type parity, and no whole Nancy parity is claimed.
+
+
+## 2026-12-16: Application-owned admission and cooperative budgets
+
+One Application owns running and parked requests under its existing lifecycle lock.
+AdmissionConfig is a typed immutable builtin, with unlimited zero defaults. Capacity
+waiters use change events and bounded timers; FIFO is not promised. Shutdown wakes
+waiters immediately and keeps resources until running callbacks finish. Request
+budgets include queue time and flow through Request.Context. Go callbacks remain
+synchronous and cooperative: no detached timeout goroutine can outlive owned scope.
+Cancellation only changes default terminal error status when the failure matches
+that request cause. Existing custom and intentional responses remain authoritative.
+This adapts Nancy async cancellation and Tower readiness to net/http ownership.

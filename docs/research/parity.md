@@ -4,10 +4,12 @@ The reference is NancyFx/Nancy tag `v2.0.0`, commit
 `dbdbe9428caea06c17d34a507c9216fe35abadc4`. The machine-readable
 [manifest](../reference/nancy-v2.json) inventories 19 shipped source projects,
 18 test projects and 81 behavior families. Inventory completeness does not mean
-implementation completeness. Seven milestone01 issue families meet their scoped Go acceptance criteria;
-six additional families have executable partial subsets and 68 remain planned.
-See [the criterion audit](../milestone-01.md). Implemented core scope does not
-claim complete routing, lifecycle, binding, hosting or security parity.
+implementation completeness. Twenty-four families meet their scoped Go acceptance
+criteria and 57 remain planned. Milestones 01–03 cover the implemented core,
+routing and lifecycle families; see [milestone 01](../milestone-01.md),
+[milestone 02](../milestone-02.md) and [milestone 03](../milestone-03.md).
+Configuration storage does not claim JSON/XML/view adapters, diagnostics UI or
+full tracing. Binding, future hosting and security families retain planned status.
 
 The sibling NancyRx manifest supplied source provenance and behavior-family names
 only. Its implementation statuses, Rust tests and commands are not Go evidence.
@@ -143,3 +145,34 @@ complete tagged tree. Existing mutation regressions remain mandatory.
 `TestCoreHTTPGolden` reads `testdata/core-http.json` through the public helper;
 `nancytest/client_test.go` covers builder isolation, malformed configuration,
 raw panic propagation, concurrency, overrides and public response assertions.
+
+Issue75 configuration now has exact typed immutable bindings, startup defaults and
+validation, with executable evidence in configuration_test.go and
+configuration_external_test.go. See ../configuration.md for source adaptations.
+JSON/XML/view/tracing/diagnostics configuration storage does not promote those
+separate runtime adapter families.
+
+## Issue 73: optional dependency lifetimes and module factories
+
+Nancy v2.0.0 `Bootstrapper/Lifetime.cs`, `TypeRegistration.cs`,
+`NancyBootstrapperBase.Initialize` and the default bootstrapper's request container
+supply singleton, per-request, transient and container customization roles. Go uses
+optional exact typed registrations, declared dependency edges and explicit cleanup
+on the existing application/request owners; it does not force an external container.
+Eager singleton prewarm precedes user startup. Explicit managed state factories
+replace implicit IDisposable module ownership, while legacy state stays borrowed.
+Adapter hidden graphs and callbacks remain trusted host responsibilities.
+
+Evidence: TestDependencyLifetimesPublic, TestDependencyGraphValidation,
+TestDependencyFactoryFailures, TestDependencyRequestsConcurrent,
+TestDependencyCleanupOwnership, TestDependencyWaitCancellationAndFailureCache,
+TestDependencyTransientAndPrewarmOrder, TestDependencyOverridesAndHostResolver,
+TestDependencyHostFailuresAndInclude, TestDependencyReceivingHostAndNoFallback,
+TestDependencyExactKeysConfigurationAndBorrowing,
+TestDependencyRequestCleanupAndNativeAbort, TestManagedModuleState,
+TestManagedStateErrorsOverridesAndConcurrent and the external
+nancytest.TestDependencyBuilderConcurrent. Lifecycle scope is described in
+[the lifecycle contract](../lifecycle.md). Global pipeline and admission policy
+work remains outside this issue's implemented dependency scope.
+
+| Named application/module pipelines, native middleware, bounded error/status recovery | Nancy v2.0.0 NamedPipelineBase, NancyEngine, Routing.DefaultRequestDispatcher, ErrorHandling.DefaultStatusCodeHandler | pipeline*_test.go; testdata/pipeline-release/main.go | [Contract and Go adaptations](../pipelines.md) |
