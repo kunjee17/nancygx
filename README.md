@@ -237,3 +237,7 @@ Routing supports typed constraints, optional/default/greedy and regex captures,
 conditions, policy configuration and immutable typed route metadata. See
 [the routing contract](docs/routing.md), [runnable metadata example](examples/routing/main.go)
 and [milestone02 acceptance evidence](docs/milestone-02.md).
+
+Advanced application startup, dependency lifetimes, bounded admission and cooperative
+deadlines: [lifecycle](docs/lifecycle.md), [pipelines](docs/pipelines.md),
+[milestone 03 acceptance](docs/milestone-03.md).

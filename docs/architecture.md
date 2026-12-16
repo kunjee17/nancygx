@@ -75,7 +75,7 @@ superpowers plans remain ignored; durable decisions belong in these docs.
 | --- | --- |
 | Registration returns snapshots; ignored return values lose the registration. | `doc.go`, `modules_test.go` |
 | Module Before hooks do not become parent/global middleware through Include. | `greetings_test.go` |
-| Strict encoded-path matching is not yet complete Nancy normalization/scoring. | README, routing tests and comparison |
+| Strict path defaults are preserved; explicit NancyPath normalization and length/score/order ranking are implemented. | README, routing tests and comparison |
 | Runtime handler signatures are checked at startup. Generated wrappers are ordinary compiler-checked Go, with bounded structural validation first. | `handler.go`, generator docs/tests |
 | `Run` is a small convenience server; applications own advanced lifecycle policies. | `nancy.go`, README |
 
@@ -114,3 +114,25 @@ associated with explicit module IDs compile into private exact-type stores.
 Caches refer to snapshot route indexes; inspection, dispatch and extension candidates
 share template metadata without factory execution. Caller metadata objects retain
 caller ownership. See docs/milestone-02.md for acceptance and documented adaptations.
+
+Typed immutable component configuration lives in configuration.go and configuration_types.go.
+Nancy and dispatch Context expose the same parent application snapshot; only startup
+Configure evaluates providers. See configuration.md for ownership and adapter limits.
+
+Application runtime ownership and explicit request cleanup live in application.go and
+request_lifecycle.go; routing_selection.go materializes a response before transport.
+See lifecycle.md for startup, draining, cleanup and host ownership contracts.
+
+Optional dependency registration and declared graph validation live in
+`dependency_registration.go`; `dependency.go` supplies typed lookup and small
+cache/scope adapters over application/request cleanup. Runtime never imports a
+third-party container or nancytest. Include imports exact local type bindings but
+retains the receiving application's host adapter. Build only prewarms dependencies;
+it does not repeat configuration, metadata or constraint compilation.
+
+Named application/module pipelines and native module middleware use the single request
+execution context and finalizer. See [pipelines.md](pipelines.md) for ordering, bounded
+error/status handling, writer capabilities and constructor ownership.
+
+AdmissionConfig uses the same typed configuration snapshot. Application owns bounded
+event-driven admission and cooperative deadlines; see [lifecycle.md](lifecycle.md).

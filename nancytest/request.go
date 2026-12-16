@@ -16,14 +16,15 @@ import (
 // RequestBuilder is an immutable request configuration. Each Do creates a fresh body.
 // Values stored with State retain caller ownership.
 type RequestBuilder struct {
-	client         *Client
-	method, target string
-	header         http.Header
-	body           []byte
-	ctx            context.Context
-	secure         *bool
-	state          map[string]any
-	err            error
+	client              *Client
+	method, target      string
+	header              http.Header
+	body                []byte
+	ctx                 context.Context
+	secure              *bool
+	dependencyOverrides []func(*http.Request) *http.Request
+	state               map[string]any
+	err                 error
 }
 
 func (c *Client) Request(method, target string) *RequestBuilder {
@@ -136,5 +137,15 @@ func (b *RequestBuilder) Do() (*Result, error) {
 	for k, v := range b.state {
 		r = nancy.WithStateOverride(r, k, v)
 	}
+	for _, override := range b.dependencyOverrides {
+		r = override(r)
+	}
 	return b.client.Do(r)
+}
+
+// WithDependency copies the builder and borrows a request-local override.
+func WithDependency[T any](b *RequestBuilder, v T) *RequestBuilder {
+	n := b.clone()
+	n.dependencyOverrides = append(append([]func(*http.Request) *http.Request(nil), b.dependencyOverrides...), func(r *http.Request) *http.Request { return nancy.WithDependencyOverride(r, v) })
+	return n
 }

@@ -3,6 +3,7 @@ package nancygx
 import (
 	"fmt"
 	"net/url"
+	"reflect"
 	"regexp"
 	"strings"
 	"unicode/utf8"
@@ -30,6 +31,11 @@ func (n *Nancy) WithRouting(c RoutingConfig) *Nancy {
 	}
 	s := n.Clone()
 	s.config = c
+	s.configuration = n.configuration.clone()
+	b := s.configuration[reflect.TypeFor[RoutingConfig]()]
+	b.value = ValueOf(c)
+	b.explicit = true
+	s.configuration[reflect.TypeFor[RoutingConfig]()] = b
 	s.explicitHead = c.ExplicitHeadRouting
 	s.disableMethodNotAllowed = c.DisableMethodNotAllowedResponses
 	s.rebuildRouting()

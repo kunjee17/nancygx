@@ -126,7 +126,7 @@ func TestContextPreservesStandardCancellation(t *testing.T) {
 	})
 	w := httptest.NewRecorder()
 	app.ServeHTTP(w, httptest.NewRequest("GET", "/", nil).WithContext(ctx))
-	if w.Code != 500 || w.Body.Len() != 0 {
+	if w.Code != 408 || w.Body.Len() != 0 {
 		t.Fatalf("cancellation = %d %q", w.Code, w.Body.String())
 	}
 }

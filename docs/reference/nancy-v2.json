@@ -893,7 +893,7 @@
       "title": "Implement the Nancy 2.x configuration environment",
       "issue": 75,
       "owner": "lifecycle",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Configuration"
       ],
@@ -911,10 +911,10 @@
         "Assert invalid configuration fails before requests are accepted"
       ],
       "target": {
-        "file": "parity/config_test.go",
-        "name": "TestConfig"
+        "file": "configuration_test.go",
+        "name": "TestConfigurationDefaultsAndOverrides"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Typed immutable exact-type configuration, startup providers/validation and parent-context isolation; see docs/configuration.md for Go adaptations and future adapter scope.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Configuration/DefaultNancyEnvironmentConfiguratorFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Configuration/DefaultNancyEnvironmentFixture.cs"
@@ -926,7 +926,7 @@
       "title": "Implement startup hooks and application/request lifetimes",
       "issue": 74,
       "owner": "lifecycle",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Bootstrapper"
       ],
@@ -944,10 +944,10 @@
         "Verify request startup occurs for the intended lifecycle paths"
       ],
       "target": {
-        "file": "parity/bootstrap_test.go",
-        "name": "TestBootstrap"
+        "file": "application_test.go",
+        "name": "TestApplicationStartupTransaction"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/NancyBootstrapperBaseFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/NancyBootstrapperWithRequestContainerBaseFixture.cs"
@@ -959,7 +959,7 @@
       "title": "Provide application state, request state and dependency factories",
       "issue": 73,
       "owner": "lifecycle",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Bootstrapper"
       ],
@@ -977,10 +977,10 @@
         "Run concurrent requests proving isolation of request-scoped values"
       ],
       "target": {
-        "file": "parity/state_test.go",
-        "name": "TestState"
+        "file": "dependency_test.go",
+        "name": "TestDependencyLifetimesPublic"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/InstanceRegistrationFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/TypeRegistrationFixture.cs"
@@ -992,7 +992,7 @@
       "title": "Implement application Before, After and OnError pipelines",
       "issue": 72,
       "owner": "lifecycle",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NamedPipelineBase.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyEngine.cs"
@@ -1011,10 +1011,10 @@
         "Test hook registration changes and failures inside before, after and error hooks"
       ],
       "target": {
-        "file": "parity/globalhooks_test.go",
-        "name": "TestGlobalhooks"
+        "file": "pipeline_execution_test.go",
+        "name": "TestPipelineTrace"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/AfterPipelineFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/BeforePipelineFixture.cs",
@@ -1028,7 +1028,7 @@
       "title": "Implement module hooks and Go middleware interoperability",
       "issue": 71,
       "owner": "lifecycle",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRequestDispatcher.cs"
@@ -1047,10 +1047,10 @@
         "Verify one module's hooks never run for a different module"
       ],
       "target": {
-        "file": "greetings_test.go",
-        "name": "TestBeforeHooksAreOrderedAndApplyToEarlierAndLaterRoutes"
+        "file": "pipeline_execution_test.go",
+        "name": "TestPipelineMiddlewareOwnership"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultNancyModuleBuilderFixture.cs"
@@ -1062,7 +1062,7 @@
       "title": "Implement status handlers and safe application error responses",
       "issue": 70,
       "owner": "lifecycle",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/IStatusCodeHandler.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ErrorHandling",
@@ -1082,10 +1082,10 @@
         "Verify custom error rendering works in release builds and preserves intentional responses"
       ],
       "target": {
-        "file": "responses_test.go",
-        "name": "TestErrorsAndPanicsDoNotExposeSecrets"
+        "file": "pipeline_edges_test.go",
+        "name": "TestPipelineModuleRecoveryAndFallback"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ErrorHandling/DefaultStatusCodeHandlerFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ErrorPipelineFixture.cs"
@@ -1097,7 +1097,7 @@
       "title": "Implement async hooks, cancellation and readiness propagation",
       "issue": 69,
       "owner": "lifecycle",
-      "status": "partial",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/AsyncNamedPipelineBase.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRouteInvoker.cs"
@@ -1116,10 +1116,10 @@
         "Verify cancelled requests release request-scoped resources and do not corrupt concurrent requests"
       ],
       "target": {
-        "file": "responses_test.go",
-        "name": "TestContextPreservesStandardCancellation"
+        "file": "admission_test.go",
+        "name": "TestAdmissionBoundsCancellationShutdown"
       },
-      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "notes": "Implemented Go contract; see docs/milestone-03.md for acceptance mapping and explicit adaptations. Future body binding/rendering adapters remain separate.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteInvokerFixture.cs"
