@@ -4,8 +4,10 @@ The reference is NancyFx/Nancy tag `v2.0.0`, commit
 `dbdbe9428caea06c17d34a507c9216fe35abadc4`. The machine-readable
 [manifest](../reference/nancy-v2.json) inventories 19 shipped source projects,
 18 test projects and 81 behavior families. Inventory completeness does not mean
-implementation completeness. No broad Nancy behavior family is currently claimed
-fully implemented: 11 have executable baseline subsets and 70 remain planned.
+implementation completeness. Seven milestone01 issue families meet their scoped Go acceptance criteria;
+six additional families have executable partial subsets and 68 remain planned.
+See [the criterion audit](../milestone-01.md). Implemented core scope does not
+claim complete routing, lifecycle, binding, hosting or security parity.
 
 The sibling NancyRx manifest supplied source provenance and behavior-family names
 only. Its implementation statuses, Rust tests and commands are not Go evidence.
@@ -124,3 +126,20 @@ belongs to Go #81. Claims about TLS proxy/container validation require future Go
 execution evidence. Go discovery implementation was checked against installed
 Go 1.26.8 `src/cmd/go/internal/load/test.go` (`isTest` and generic rejection), after
 consulting current upstream documentation through Context7.
+
+
+## Executable inventory contracts
+
+Every feature row has an executable inventory target derived from its stable ID:
+`go test ./internal/parity -run '^TestFeatureInventory/<stableID>$'`.
+These subtests check pinned checked-in source/test anchors, owner, implementing
+issue, status and current behavior test declaration when implemented or partial.
+They are inventory evidence, not behavioral implementation of planned families.
+The JSON `target` remains the separate behavior-test destination; planned targets
+may refer to future files and are not skipped or placeholder behavior tests.
+The enclosing verifier audits all 19 shipped source and 18 test projects and the
+complete tagged tree. Existing mutation regressions remain mandatory.
+
+`TestCoreHTTPGolden` reads `testdata/core-http.json` through the public helper;
+`nancytest/client_test.go` covers builder isolation, malformed configuration,
+raw panic propagation, concurrency, overrides and public response assertions.

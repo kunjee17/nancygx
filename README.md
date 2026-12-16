@@ -227,3 +227,8 @@ The Rust greetings scenario now has Go behavior tests, including concurrent stat
 sharing and a capture round-trip fuzz target. Binding, negotiation, views,
 complete pipelines, host adapters, security and full parity remain future milestones. The research issues
 remain open; the hello-world choice does not settle every architecture decision.
+
+Core identity, request-owned values/state, response helpers and the public
+`nancytest` client are documented in [core](docs/core.md) and
+[testing](docs/testing.md). [Milestone01 acceptance](docs/milestone-01.md) maps
+the seven scoped issues to executable evidence and remaining boundaries.

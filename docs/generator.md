@@ -100,3 +100,8 @@ and exercise grouped captures, context arguments, string/error, Response/error,
 binary results and request guards. CLI tests check nonmutating stale-output
 detection, preservation after failed generation and protection of user-owned files.
 CI runs verification on Go 1.26/1.27, plus independent race/coverage and fuzz checks.
+
+The downstream alias fixture also mixes a generated module with an ordinary
+module, assigning identity and request state after Module(), and verifies
+overrides, Param[int], Items, ToResponse, ExpandPath and LinkHeader. Generated
+methods can call these current public helpers without new directive syntax.

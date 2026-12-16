@@ -139,6 +139,14 @@ func(d *Demo) Response() n.Response {return n.Text("queued").WithStatus(202)}
 func(d *Demo) Result(c *n.Context) (n.Response,error) {return n.Status(204),nil}
 //nancy:patch /bytes
 func(d *Demo) Bytes() []byte {return []byte{0,255,1}}
+//nancy:get /state/{id}
+func(d *Demo) State(c *n.Context, id string) (n.Response,error) {
+ value,err:=n.Param[int](c,"id"); if err!=nil {return n.Status(400),nil}
+ c.Items["id"]=value
+ path,err:=n.ExpandPath("/app","~/next"); if err!=nil{return n.Response{},err}
+ link,err:=n.LinkHeader(n.Link{URI:path,Rel:"next"}); if err!=nil{return n.Response{},err}
+ return n.ToResponse(n.Text(c.Route.ModuleID+":"+c.ModuleState.(string)+":"+id).WithHeader("Link",link))
+}
 //nancy:delete /empty
 func(d *Demo) Empty() string {return ""}
 `)
@@ -148,7 +156,7 @@ func(d *Demo) Empty() string {return ""}
 	}
 	writeSource(t, dir, "zz_nancy.gen.go", string(generated))
 	writeSource(t, dir, "demo_test.go", `package demo
-import("testing"; "net/http/httptest")
+import("testing"; "net/http/httptest"; n "github.com/kunjee17/nancygx")
 func TestGenerated(t *testing.T) {
  d:= &Demo{}; app:=d.Module(); if d.Calls!=0 {t.Fatal("registration invoked handler")}
  for _,tc:=range []struct{method,path,body string; code int}{
@@ -158,6 +166,16 @@ func TestGenerated(t *testing.T) {
  {"PATCH","/demo/bytes",string([]byte{0,255,1}),200},
  {"DELETE","/demo/empty","",200},
  } {w:=httptest.NewRecorder();app.ServeHTTP(w,httptest.NewRequest(tc.method,tc.path,nil));if w.Code!=tc.code||w.Body.String()!=tc.body {t.Fatalf("%s %s: %d %q",tc.method,tc.path,w.Code,w.Body.String())}}
+ factories:=0
+ generated:=d.Module().WithID("generated").WithState(func(c *n.Context)(any,error){factories++; if c.Params["id"]!="7" {t.Fatal("factory before captures")}; return "factory",nil})
+ plain:=n.New("/plain").WithID("plain").Get("/",func(c *n.Context) string {if c.ModuleState!=nil || len(c.Items)!=0 {t.Fatal("state leaked")};return c.Route.ModuleID})
+ mixed:=n.New("/").Include(generated).Include(plain)
+ for _,tc:=range []struct{path,body,link string; override bool}{
+ {"/demo/state/7","generated:factory:7","</app/next>; rel=\"next\"",false},
+ {"/demo/state/7","generated:override:7","</app/next>; rel=\"next\"",true},
+ {"/plain/","plain","",false},
+ } {r:=httptest.NewRequest("GET",tc.path,nil); if tc.override {r=n.WithStateOverride(r,"generated","override")};w:=httptest.NewRecorder();mixed.ServeHTTP(w,r); if w.Code!=200||w.Body.String()!=tc.body||w.Header().Get("Link")!=tc.link {t.Fatalf("mixed: %d %q %q",w.Code,w.Body.String(),w.Header().Get("Link"))}}
+ if factories!=1 {t.Fatalf("factory calls: %d",factories)}
  r:=httptest.NewRequest("GET","/demo/a/b",nil);r.Header.Set("X-Deny","yes");w:=httptest.NewRecorder();app.ServeHTTP(w,r);if w.Code!=403||d.Calls!=1 {t.Fatal("guard failed")}
 }
 `)

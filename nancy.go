@@ -14,12 +14,16 @@ type route struct {
 	handler handler
 	pattern routePattern
 	before  []BeforeHook
+	state   StateFactory
 	local   bool
 }
 
 // Nancy is a module and reusable HTTP application. Registration methods return
 // new snapshots and panic on invalid declarations, before the server starts.
 type Nancy struct {
+	id                      string
+	state                   StateFactory
+	modules                 []ModuleInfo
 	prefix                  string
 	routes                  []route
 	before                  []BeforeHook
@@ -49,9 +53,9 @@ func (n *Nancy) Handle(method, path string, value any) *Nancy {
 		fullPath = strings.TrimSuffix(n.prefix, "/") + path
 	}
 	return n.add(route{
-		Route:   Route{Method: method, Path: fullPath, Module: n.prefix},
+		Route:   Route{Method: method, Path: fullPath, Module: n.prefix, ModuleID: n.id},
 		handler: compileHandler(value), pattern: compilePattern(fullPath),
-		before: n.before, local: true,
+		before: n.before, state: n.state, local: true,
 	})
 }
 
@@ -71,16 +75,25 @@ func (n *Nancy) Options(path string, value any) *Nancy {
 
 // Include combines independently defined modules without rebasing their prefixes.
 func (n *Nancy) Include(modules ...*Nancy) *Nancy {
-	result := n
+	result := n.Clone()
 	for _, module := range modules {
 		if module == nil {
-			panic("nancygx: cannot include a nil module")
+			panic(fmt.Errorf("%w: nil include", ErrInvalidModule))
+		}
+		for _, info := range module.Modules() {
+			for _, existing := range result.Modules() {
+				if info.ID != "" && info.ID == existing.ID {
+					panic(fmt.Errorf("%w: %q", ErrDuplicateModule, info.ID))
+				}
+			}
+			result.modules = append(result.modules, info)
 		}
 		for _, r := range module.routes {
 			r.local = false
 			result = result.add(r)
 		}
 	}
+
 	return result
 }
 
@@ -159,8 +172,8 @@ func (n *Nancy) ServeHTTP(w http.ResponseWriter, request *http.Request) {
 		}
 	}
 	if selected != nil {
-		c := &Context{Request: request, Route: selected.Route, Params: selected.pattern.params(path)}
-		writeResponse(w, request.Method, invoke(selected.handler, selected.before, c))
+		c := newContext(request, selected.Route, selected.pattern.params(path))
+		writeResponse(w, request.Method, invokeWithState(selected, c))
 		return
 	}
 	methods := make([]string, 0, len(allowed))
