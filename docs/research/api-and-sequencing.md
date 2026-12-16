@@ -16,7 +16,7 @@ module := nancy.New("/hello").Get("/{name}", func(c *nancy.Context) string {
     name, _ := c.Param("name")
     return "Hello " + name
 })
-app := nancy.New("").Include(module)
+app := nancy.New("/").Include(module)
 request := httptest.NewRequest(http.MethodGet, "/hello/Ada", nil)
 response := httptest.NewRecorder()
 app.ServeHTTP(response, request)
@@ -67,13 +67,22 @@ appropriate stage rather than pretending dynamic registration is compiler checke
    matching, typed/optional/greedy captures, constraints, predicates, ranking,
    HEAD/OPTIONS/405 and names/metadata. Adaptation tests must exercise competing
    candidates and rejected requests, not just selected-handler happy paths.
-3. **03 request/binding:** build on 01 context and 02 captures; define body limits,
-   content negotiation, bind/validation failures and cancellation. Review proposed
-   typed helpers with real app examples and adversarial payloads before stabilizing.
-4. **04 response/pipelines:** build on core conversion and routing/binding outcomes;
-   define Before/After/OnError order, error safety, streaming/commit boundaries,
-   files and async lifetime rules. Test response replacement before commit and
-   explicit behavior after commit; retain standard middleware interoperability.
+3. **03 Lifecycle, configuration and composition (#69–75):** build on 01 core
+   composition/context and 02 routing. Plan immutable component configuration and
+   overrides before startup/teardown, extension catalogs and dependency lifetimes;
+   then define ordered global/module Before/After/OnError hooks, status/error
+   handling and cancellation/timeout cleanup. Verify startup failure cleanup,
+   configuration and request isolation, hook short circuits/order and safe error
+   responses, retaining standard middleware composition. These lifecycle contracts
+   precede binding so later invalid-input paths can use the same error handling.
+4. **04 Model binding and validation (#61–68):** build on 01 context, 02 captures
+   and 03 configuration, lifecycle/error and cancellation contracts. Plan route,
+   query and form precedence, missing/empty values, nested collections and conversion
+   errors; then JSON/XML and multipart limits/cleanup, binding policies, extension
+   selection and composed validation. Review proposed typed helpers against real
+   app examples; test malformed/adversarial payloads, protected-field exclusions,
+   validator failures and that invalid input cannot execute handler side effects.
+   These are implementation criteria for later milestones, not current features.
 
 Template adapters and optional observability stay separately scoped to their
 implementation milestones. Research decisions remain reviewable; completing a
