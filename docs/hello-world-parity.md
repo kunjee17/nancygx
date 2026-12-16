@@ -1,0 +1,59 @@
+# First executable slice: Nancy-style Go hello world
+
+Reference: local `../nancyrx` hello-world/module/method/response tests, based on
+[NancyRx e4a2589](https://github.com/kunjee17/NancyRx/tree/e4a2589f9b69fc197b54faba7e9e347a88d1b1cd).
+The local Rust tree has unrelated uncommitted work and was only read.
+Nancy reference: [v2.0.0 dbdbe942](https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4).
+
+This is a scoped regression map, not the complete feature-to-test manifest.
+
+| Rust reference | Go evidence | Scope/adaptation |
+| --- | --- | --- |
+| `hello_world.rs`: root response, unknown path, unsupported method | `hello_world_test.go`: all three cases | Standard http.Handler boundary replaces Tower Service. Same status, content type, body and Allow contract. |
+| `modules.rs`: independent modules and no rebasing | `TestIndependentModulesKeepTheirPrefixes` | Include preserves each module's absolute prefix. |
+| `modules.rs`: explicit separators and query independence | `TestLiteralPathsAreExactAndQueriesDoNotAffectMatching` | Starts with the Rust strict-policy cases, not full Nancy default normalization. |
+| `modules.rs`: closure state, no registration-time calls, clone isolation | `TestRegistrationDoesNotInvokeHandlersAndSnapshotsAreIsolated` | Returned immutable snapshots replace Rust clone-and-extend. |
+| `modules.rs`: rejected requests, empty module | `TestRejectedRequestsDoNotInvokeHandlers` | No route handler is invoked for 404/405. |
+| `modules.rs`: standard middleware | `TestStandardMiddlewareComposesWithModules` | Standard Go middleware replaces Tower response layers. |
+| `modules.rs`: invalid/duplicate declarations | `TestInvalidDeclarationsFailBeforeServing` | Startup panics for unsupported declarations. Basic named captures are now supported; other capture forms remain deferred. |
+| `responses.rs`: text/bytes/explicit response conversion | `TestResponseConversionSignatures`, `TestExplicitResponsesPreserveHeadersWithoutMutatingSharedResults` | Supported Go handler signatures are deliberately bounded; custom model conversion deferred. |
+| `responses.rs`: fallible handlers and safe errors | `TestErrorsAndPanicsDoNotExposeSecrets` | Go errors map to empty 500. Recovery is scoped to the invoked handler, not detached goroutines or arbitrary outer middleware. |
+| `responses.rs`: bodyless statuses and invalid metadata | `TestBodylessResponsesAndInvalidMetadata` | 204/205/304 checked; final informational response results rejected rather than treated as completed HTTP responses. |
+| `methods.rs`: automatic and explicit HEAD | `TestHeadMapsToGetAndPreservesRepresentationMetadata`, `TestExplicitHeadIsConfigurableWithoutGetFallback` | Original request method preserved; byte length and empty body asserted in memory. |
+| `methods.rs`: OPTIONS, declared method sets, disabled 405 | `TestOptionsAnd405AdvertiseDeclaredMethodsAcrossModules`, `TestExplicitOptionsAndDisabled405`, `TestCaptureMethodsDeduplicateAllowAndHonorHeadSelection` | Literal and named-capture paths checked; method sets deduplicated across matching patterns. |
+| `methods.rs`: native HEAD | `TestNativeHTTPPreservesHelloWorldAndHeadSemantics` | Real loopback server checks GET and HEAD wire behavior. |
+| `greetings.rs`: captures, Before, snapshots, shared state | `greetings_test.go`, `routing_fuzz_test.go`, `examples/composition/app_test.go` | Named captures, module guard, ordered/short-circuit hooks, isolation, concurrent state and encoding behavior ported. See the greetings comparison. |
+| `service.rs`: readiness and transport service failures | Deferred | Go's Handler has no poll_ready or returned transport error; no invented one-to-one API. |
+
+Nancy sources supporting this slice:
+
+- [Return-value route registration](https://github.com/NancyFx/Nancy/blob/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs#L142).
+- [HEAD and OPTIONS resolution](https://github.com/NancyFx/Nancy/blob/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRouteResolver.cs).
+- [HEAD response metadata](https://github.com/NancyFx/Nancy/blob/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HeadResponse.cs).
+
+## Ergonomics decision under review
+
+Keep module-owned prefixes, ordinary closure dependencies and plain handler
+returns. The API is implemented directly over standard Go HTTP; no router or
+extractor API from another Go framework is adopted. Shared Go building blocks
+remain welcome where they fit later requirements.
+
+The first method-based API accepts a bounded set of handler function shapes,
+validated at registration. This preserves a short hello world without requiring
+reflection on each request. Changing to generic registration or adding a typed
+adapter remains possible if real examples justify it. No macro or custom DSL is
+required by this slice.
+
+Every new feature should retain these tests. Add source/fixture links and Go test
+targets when expanding this record; deliberately different behavior must be named.
+Do not mark either research milestone issue complete from this subset.
+
+## Verification recorded on 2026-12-16
+
+- Go `go1.26.8 linux/amd64`; CGO enabled and a C compiler available.
+- Task v3.55.0, run temporarily with `go run github.com/go-task/task/v3/cmd/task@v3.55.0 check`.
+- Formatting, serial build, vet, in-memory/wire tests and race tests passed.
+- Built `./examples/hello` and exercised the actual executable on loopback:
+  GET 200 with exact hello body/type, HEAD 200 without a body, missing GET 404,
+  and POST 405 with `Allow: GET`. The smoke-test process was stopped afterward.
+- No Rust source files, GitHub issues or milestone statuses were changed.

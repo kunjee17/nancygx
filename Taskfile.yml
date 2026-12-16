@@ -1,0 +1,50 @@
+version: '3'
+
+tasks:
+  default:
+    cmds:
+      - task: check
+  check:
+    desc: Run local checks sequentially with one package/test worker
+    cmds:
+      - task: fmt-check
+      - task: generate-check
+      - go build -p 1 ./...
+      - go vet -p 1 ./...
+      - go test -p 1 -parallel 1 ./...
+      - go test -race -p 1 -parallel 1 ./...
+  fmt:
+    desc: Format Go source
+    cmds:
+      - go fmt ./...
+  fmt-check:
+    desc: Check formatting without changing files
+    cmds:
+      - test -z "$(gofmt -l .)"
+  generate:
+    desc: Regenerate the optional annotated example
+    cmds:
+      - go generate ./examples/generated
+  generate-check:
+    desc: Verify generated registrations are current without modifying them
+    cmds:
+      - go run ./cmd/nancygen -dir examples/generated -check
+  test:
+    cmds:
+      - go test -p 1 -parallel 1 ./...
+  race:
+    cmds:
+      - go test -race -p 1 -parallel 1 ./...
+  coverage:
+    cmds:
+      - go test -race -coverprofile=coverage.out -covermode=atomic -p 1 -parallel 1 ./...
+      - go tool cover -func=coverage.out
+  hello:
+    cmds:
+      - go run ./examples/hello
+  composition:
+    cmds:
+      - go run ./examples/composition
+  generated:
+    cmds:
+      - go run ./examples/generated
