@@ -7,12 +7,7 @@ tasks:
   check:
     desc: Run local checks sequentially with one package/test worker
     cmds:
-      - task: fmt-check
-      - task: generate-check
-      - go build -p 1 ./...
-      - go vet -p 1 ./...
-      - go test -p 1 -parallel 1 ./...
-      - go test -race -p 1 -parallel 1 ./...
+      - sh scripts/quality/check.sh
   fmt:
     desc: Format Go source
     cmds:
@@ -20,7 +15,7 @@ tasks:
   fmt-check:
     desc: Check formatting without changing files
     cmds:
-      - test -z "$(gofmt -l .)"
+      - sh scripts/quality/format.sh
   generate:
     desc: Regenerate the optional annotated example
     cmds:
@@ -37,7 +32,7 @@ tasks:
       - go test -race -p 1 -parallel 1 ./...
   coverage:
     cmds:
-      - go test -race -coverprofile=coverage.out -covermode=atomic -p 1 -parallel 1 ./...
+      - go test -race -coverpkg=./... -coverprofile=coverage.out -covermode=atomic -p 1 -parallel 1 ./...
       - go tool cover -func=coverage.out
   hello:
     cmds:
@@ -48,3 +43,6 @@ tasks:
   generated:
     cmds:
       - go run ./examples/generated
+  crap:
+    cmds:
+      - sh scripts/quality/crap.sh

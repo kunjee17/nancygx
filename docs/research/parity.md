@@ -1,0 +1,126 @@
+# Nancy 2.0.0 parity inventory
+
+The reference is NancyFx/Nancy tag `v2.0.0`, commit
+`dbdbe9428caea06c17d34a507c9216fe35abadc4`. The machine-readable
+[manifest](../reference/nancy-v2.json) inventories 19 shipped source projects,
+18 test projects and 81 behavior families. Inventory completeness does not mean
+implementation completeness. No broad Nancy behavior family is currently claimed
+fully implemented: 11 have executable baseline subsets and 70 remain planned.
+
+The sibling NancyRx manifest supplied source provenance and behavior-family names
+only. Its implementation statuses, Rust tests and commands are not Go evidence.
+Go issue numbers were mapped from the original NancyRx issue links in each Go
+issue body, rather than assuming equal numbering. Issues #83, #82, #81 and #14
+supply additional Go ergonomics, workflow, legacy SSVE and Tera-role ownership.
+Titles copied into Go issues may retain historical ecosystem names; they identify
+research roles, not selected Go dependencies.
+
+## Evidence and verification
+
+[tagged-tree.json](../reference/tagged-tree.json) is a path-only projection of the
+complete GitHub recursive tree response at the pinned SHA (`truncated=false`).
+[tagged-projects.txt](../reference/tagged-projects.txt) separately lists all 37
+project files found in the extracted tagged source tree. Source and test links in
+each manifest row resolve against that snapshot. Every behavior family now has explicitly selected fixture anchors. They were
+reviewed by behavior rather than generated from project-name prefixes. The
+`upstream_test_gap` field records adjacent-only evidence, missing dedicated
+fixtures and Go-only acceptance work. These are upstream specification anchors,
+not claims that a Go implementation passes those fixtures.
+
+Run from the repository root:
+
+```sh
+go run ./cmd/parity
+go run ./cmd/parity --source-tree /tmp/Nancy-2.0.0
+go test ./internal/parity ./cmd/parity
+```
+
+`--root` selects another repository root. Exit 0 means valid inventory structure;
+exit 1 reports invalid data or inaccessible evidence. The optional offline source
+audit checks referenced source/test/project paths against an extracted source tree.
+It does not authenticate that tree or download anything. The ordinary check needs
+only the repository and Go standard library; no Python or network is required.
+The verifier checks pinned SHA/tag, exact tagged project-file coverage, unique IDs,
+nonempty ownership, valid issue ranges/statuses, pinned links, safe relative paths,
+and named Go test declarations for implemented/partial rows. Test identity follows
+the Go discovery rule: `Test` alone or a following Unicode character that is not
+lowercase. Generic declarations are rejected; the parameter must resolve through
+an actual `testing` import, including an explicit import alias. It does not
+execute those tests; run the package tests separately. Source authenticity rests on
+the reviewed pinned snapshot; this is not a cryptographic attestation of an archive.
+
+## Ownership and updates
+
+Each row has a stable ID, responsible area (`owner`), Go issue number, source and
+upstream test anchors, contract/scenario descriptions and a named target.
+`planned` targets describe future test identities and are not executable evidence.
+`partial` means the named test executes a subset described by `notes`; the rest of
+the linked issue remains open. `implemented` requires all row contracts and
+scenarios plus a passing executable target. `adaptation` records a deliberate Go
+behavior difference and its issue; `excluded` requires explicit tagged-tree
+absence/removal evidence and a rationale. Neither status means implementation.
+
+When implementing a behavior, add meaningful success, rejection, failure and
+boundary tests, replace the planned target with its actual `_test.go` path and
+`Test…` identity, explain remaining gaps, and update status in the same change.
+Reviewers must run the target and assess its semantic coverage: declaration
+validation alone cannot prove behavioral parity. Never map all families to one
+smoke test or promote status just because a research prototype exists. Baseline
+production subsets use existing named tests; external research experiments do not
+promote production parity.
+
+When changing the reference version, regenerate both snapshots from a complete
+pinned tree, reconcile every project and family, inspect source/test differences,
+and update the verifier pin deliberately. Do not hand-delete optional engines,
+hosts, validation or authentication packages to make checks pass. Keep all Go
+issue links current and preserve IDs where the contract remains the same.
+
+## Retained and removed behavior
+
+Retained 1.x behavior remains in scope whenever it appears in the 2.0.0 tree.
+In particular, Basic, Forms, Stateless, sessions, CSRF, SSVE, other shipped view
+engines, metadata and optional hosts are represented. SSVE native Go template
+adaptation and optional exact legacy syntax compatibility have separate owners.
+The Razor/Spark/Tera roles remain research choices, not binary CLR compatibility.
+
+`src/Nancy/StaticConfiguration.cs` still declares `StaticConfiguration` in the
+pinned release. Do not exclude that class wholesale. Configuration migration must
+compare individual retained members with `src/Nancy/Configuration` behavior.
+
+The complete tagged-tree snapshot has neither an `IUserIdentity` source file nor
+an `Authentication.Token` package/project. The positive replacement evidence is
+`src/Nancy/NancyContext.cs:78`, where `CurrentUser` is `ClaimsPrincipal`, plus
+`src/Nancy/Security/ClaimsPrincipalExtensions.cs` and its
+`test/Nancy.Tests/Unit/Security/ClaimsPrincipalExtensionsFixture.cs` fixture.
+These pre-2.x API/package identities are excluded; claims identity and retained
+authentication behavior remain planned. The stale `IUserIdentity` XML comment in
+ClaimsPrincipalExtensions is not evidence that the old API exists. Binary .NET
+host/assembly compatibility is a deliberate platform adaptation; the shipped
+host projects and observable translation contracts remain inventoried.
+
+## Representative acceptance scenarios
+
+| Family | Success | Rejection/failure | Boundary |
+| --- | --- | --- | --- |
+| routing/captures | GET captured path yields decoded value | malformed escape rejected before hooks | encoded slash decoded once; literal precedence |
+| methods | HEAD retains GET representation metadata without a body | unsupported verb returns configured 405/Allow | explicit HEAD/OPTIONS override automatic behavior |
+| response | explicit status, headers and body survive conversion | handler error produces safe 500 | bodyless status drops body; shared headers isolated |
+| authentication | valid Basic/Forms/Stateless principal reaches route | invalid credentials rejected without secret leakage | expiry, redirects and absent credentials |
+| binding | valid model from each supported representation | malformed or oversized input rejected | duplicate names, empty values, stream limits |
+| views/static | selected view renders escaped model or safe file | missing view/path traversal fails safely | embedded assets, cache and culture fallback |
+
+The latter three rows describe future acceptance work, not current coverage.
+Family-specific scenarios remain in the manifest and linked Go issues. The
+release audit must assess semantic breadth beyond this structural verifier.
+
+
+Imported behavior prose was audited in review round 1. Unreviewed sibling-specific
+adaptations and deployment results were removed. Pending adaptations are goals
+owned by Go issues, not decisions or completed validation. The exact Go issue
+titles retain historical Tower/MiniJinja names solely for issue traceability.
+Ordinary Go constructors/registration and the existing optional generator define
+the current syntax subset; no Rust macro contract is claimed. Exact SSVE syntax
+belongs to Go #81. Claims about TLS proxy/container validation require future Go
+execution evidence. Go discovery implementation was checked against installed
+Go 1.26.8 `src/cmd/go/internal/load/test.go` (`isTest` and generic rejection), after
+consulting current upstream documentation through Context7.

@@ -112,30 +112,9 @@ func (s *scanner) read(dir string) error {
 		if ast.IsGenerated(file) {
 			continue
 		}
-		annotated := false
-		for _, group := range file.Comments {
-			for _, comment := range group.List {
-				if !strings.HasPrefix(comment.Text, "//") {
-					continue
-				}
-				text := strings.TrimSpace(strings.TrimPrefix(comment.Text, "//"))
-				if !strings.HasPrefix(text, "nancy:") {
-					continue
-				}
-				fields := strings.Fields(strings.TrimPrefix(text, "nancy:"))
-				if len(fields) == 0 {
-					return s.errorf(comment.Pos(), "empty nancy directive")
-				}
-				d := directive{kind: fields[0], value: strings.Join(fields[1:], " "), pos: comment.Pos()}
-				if d.kind != "module" && d.kind != "before" && !isVerb(d.kind) {
-					return s.errorf(d.pos, "unknown directive nancy:%s", d.kind)
-				}
-				if (d.kind == "before" && len(fields) != 1) || (d.kind != "before" && len(fields) != 2) {
-					return s.errorf(d.pos, "invalid arguments for nancy:%s", d.kind)
-				}
-				s.annotations[d.pos] = d
-				annotated = true
-			}
+		annotated, err := s.scanAnnotations(file)
+		if err != nil {
+			return err
 		}
 		// A synthetic target excludes recognized OS/architecture filename suffixes.
 		// Explicit build constraints are rejected too, since output is untagged.
@@ -145,14 +124,7 @@ func (s *scanner) read(dir string) error {
 		if err != nil {
 			return err
 		}
-		buildTagged := false
-		for _, group := range file.Comments {
-			for _, c := range group.List {
-				if strings.HasPrefix(c.Text, "//go:build ") || strings.HasPrefix(c.Text, "// +build ") {
-					buildTagged = true
-				}
-			}
-		}
+		buildTagged := hasBuildTag(file)
 		if annotated && (!match || buildTagged) {
 			return s.errorf(file.Pos(), "annotated files must not use build tags or OS/architecture filename suffixes")
 		}
@@ -180,25 +152,7 @@ func (s *scanner) read(dir string) error {
 			imports[name] = path
 		}
 		s.sources = append(s.sources, source{file: file, imports: imports})
-		for _, decl := range file.Decls {
-			switch d := decl.(type) {
-			case *ast.FuncDecl:
-				if d.Recv == nil {
-					s.names[d.Name.Name] = true
-				}
-			case *ast.GenDecl:
-				for _, spec := range d.Specs {
-					switch item := spec.(type) {
-					case *ast.TypeSpec:
-						s.names[item.Name.Name] = true
-					case *ast.ValueSpec:
-						for _, name := range item.Names {
-							s.names[name.Name] = true
-						}
-					}
-				}
-			}
-		}
+		s.collectNames(file)
 	}
 	return nil
 }
@@ -324,29 +278,8 @@ func (s *scanner) methods() error {
 						captures[part[1:len(part)-1]] = true
 					}
 				}
-				contexts := 0
-				for _, field := range fn.Type.Params.List {
-					if runtimeType(field.Type, "Context", true, src.imports) {
-						count := len(field.Names)
-						if count == 0 {
-							count = 1
-						}
-						contexts += count
-						if contexts > 1 {
-							return s.errorf(field.Pos(), "route may take at most one *nancygx.Context")
-						}
-						item.args = append(item.args, "")
-						continue
-					}
-					if !builtin(field.Type, "string") || len(field.Names) == 0 {
-						return s.errorf(field.Pos(), "route parameters must be named string captures or *nancygx.Context")
-					}
-					for _, name := range field.Names {
-						if !captures[name.Name] {
-							return s.errorf(name.Pos(), "parameter %q has no matching capture in %q", name.Name, item.path)
-						}
-						item.args = append(item.args, name.Name)
-					}
+				if err := s.routeArgs(fn, src, &item, captures); err != nil {
+					return err
 				}
 				result, err := resultType(results, src.imports)
 				if err != nil {
@@ -486,4 +419,95 @@ func (s *scanner) render() ([]byte, error) {
 		fmt.Fprintln(&output, "return app\n}")
 	}
 	return format.Source(output.Bytes())
+}
+
+func (s *scanner) scanAnnotations(file *ast.File) (bool, error) {
+	annotated := false
+	for _, group := range file.Comments {
+		for _, comment := range group.List {
+			if !strings.HasPrefix(comment.Text, "//") {
+				continue
+			}
+			text := strings.TrimSpace(strings.TrimPrefix(comment.Text, "//"))
+			if !strings.HasPrefix(text, "nancy:") {
+				continue
+			}
+			fields := strings.Fields(strings.TrimPrefix(text, "nancy:"))
+			if len(fields) == 0 {
+				return false, s.errorf(comment.Pos(), "empty nancy directive")
+			}
+			d := directive{kind: fields[0], value: strings.Join(fields[1:], " "), pos: comment.Pos()}
+			if d.kind != "module" && d.kind != "before" && !isVerb(d.kind) {
+				return false, s.errorf(d.pos, "unknown directive nancy:%s", d.kind)
+			}
+			if (d.kind == "before" && len(fields) != 1) || (d.kind != "before" && len(fields) != 2) {
+				return false, s.errorf(d.pos, "invalid arguments for nancy:%s", d.kind)
+			}
+			s.annotations[d.pos] = d
+			annotated = true
+		}
+	}
+	return annotated, nil
+}
+
+func (s *scanner) routeArgs(fn *ast.FuncDecl, src source, item *method, captures map[string]bool) error {
+	contexts := 0
+	for _, field := range fn.Type.Params.List {
+		if runtimeType(field.Type, "Context", true, src.imports) {
+			count := len(field.Names)
+			if count == 0 {
+				count = 1
+			}
+			contexts += count
+			if contexts > 1 {
+				return s.errorf(field.Pos(), "route may take at most one *nancygx.Context")
+			}
+			item.args = append(item.args, "")
+			continue
+		}
+		if !builtin(field.Type, "string") || len(field.Names) == 0 {
+			return s.errorf(field.Pos(), "route parameters must be named string captures or *nancygx.Context")
+		}
+		for _, name := range field.Names {
+			if !captures[name.Name] {
+				return s.errorf(name.Pos(), "parameter %q has no matching capture in %q", name.Name, item.path)
+			}
+			item.args = append(item.args, name.Name)
+		}
+	}
+	return nil
+}
+
+func (s *scanner) collectNames(file *ast.File) {
+	for _, decl := range file.Decls {
+		switch d := decl.(type) {
+		case *ast.FuncDecl:
+			if d.Recv == nil {
+				s.names[d.Name.Name] = true
+			}
+		case *ast.GenDecl:
+			for _, spec := range d.Specs {
+				switch item := spec.(type) {
+				case *ast.TypeSpec:
+					s.names[item.Name.Name] = true
+				case *ast.ValueSpec:
+					for _, name := range item.Names {
+						s.names[name.Name] = true
+					}
+				}
+			}
+		}
+	}
+}
+
+func hasBuildTag(file *ast.File) bool {
+	buildTagged := false
+	for _, group := range file.Comments {
+		for _, c := range group.List {
+			if strings.HasPrefix(c.Text, "//go:build ") || strings.HasPrefix(c.Text, "// +build ") {
+				buildTagged = true
+			}
+		}
+	}
+	return buildTagged
 }

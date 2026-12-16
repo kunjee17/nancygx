@@ -47,3 +47,21 @@ governs:
 - **Decision:** Ignore temporary `docs/superpowers/` artifacts; track durable product,
   architecture and decision docs with a generated `docs/MANIFEST.md`.
 - **Rejected:** Treating temporary planning artifacts as authoritative architecture.
+
+## 2026-12-16 — Reviewed research foundations and quality gates
+
+- **Decision:** Standard HTTP interoperability and a Nancy-specific matching layer
+  are the baseline recommendation after equivalent stdlib/chi/Gin prototypes.
+  Public ergonomic modules and plain returns remain central. See
+  `research/http` and `docs/research/http-foundations.md` for measured tradeoffs.
+- **Rejected:** Adopting chi/Gin defaults as Nancy's resolution semantics, another
+  async executor, a standalone DSL, or a new template interpreter.
+- **Defaults:** html/template, slog, testing/httptest, Task; optional Jet/templ and
+  tracing remain adapters. See supporting-foundations and api-and-sequencing docs.
+- **Verification:** Shared serial shell gates serve Task and independent CI.
+  Coverage-backed go-crap v0.5.1 preserves threshold30 with pessimistic missing
+  coverage; tools remain outside runtime dependencies. The local Go1.26.8 result
+  does not replace latest-patch CI on both supported release lines.
+- **Deferred:** Every planned/partial Nancy inventory family still requires its
+  implementing issue and executable behavioral evidence; structural verification
+  does not assert complete runtime parity.
