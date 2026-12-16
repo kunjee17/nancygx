@@ -1,0 +1,11 @@
+package components
+
+templ card(name string, url string) {
+	@layout() {
+		<a href={ url }>{ name }</a>
+	}
+}
+
+templ layout() {
+	<main>{ children... }</main>
+}

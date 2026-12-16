@@ -1,6 +1,6 @@
 ---
 governs:
-  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**']
+  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**', 'research/**', 'docs/reference/**', 'scripts/quality/**']
   shapes: [placement, build-constraints]
   verify: source
 ---
@@ -26,22 +26,21 @@ Application code can use the runtime without depending on the generator.
 
 ## Gate commands
 
-`task check` runs these sequentially (`Taskfile.yml`):
+`task check` invokes `sh scripts/quality/check.sh`. This shared serial gate runs
+formatter regression/check, generator freshness, structural parity verification,
+root and all three isolated modules' build/vet/test/race checks, the existing
+capture fuzz smoke test and coverage-backed CRAP 30. `scripts/quality/crap.sh`
+measures every module with `-coverpkg=./...`, scans each module separately with its own import-path mapping, covering all Go
+production source using isolated `github.com/padiazg/go-crap@v0.5.1`.
+No runtime dependency is added. CGO and a C compiler are required for race tests.
+Generate changes deliberately with `task generate` before checking freshness.
 
-```sh
-test -z "$(gofmt -l .)"
-go run ./cmd/nancygen -dir examples/generated -check
-go build -p 1 ./...
-go vet -p 1 ./...
-go test -p 1 -parallel 1 ./...
-go test -race -p 1 -parallel 1 ./...
-```
-
-The race detector needs CGO and a C compiler. Parser changes also run the existing
-`FuzzCapturedPathRoundTrip` smoke test (`routing_fuzz_test.go`, CI workflow).
-For research changes, run the separate `research.tmp/` module explicitly.
-Do not silently regenerate stale source during the check; use `task generate`,
-review the output, then recheck (`Taskfile.yml`, generator CLI tests).
+| Added area | Placement |
+| --- | --- |
+| Independent HTTP/template probes | `research/http`, `research/support` (separate modules) |
+| Runner comparison recipes | `research/workflow` |
+| Pinned Nancy inventory and structural CLI | `docs/reference`, `internal/parity`, `cmd/parity` |
+| Shared Task/CI quality gates and regressions | `scripts/quality` |
 
 ## Build constraints
 

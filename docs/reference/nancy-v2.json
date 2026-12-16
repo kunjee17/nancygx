@@ -1,0 +1,3203 @@
+{
+  "reference": {
+    "tag": "v2.0.0",
+    "sha": "dbdbe9428caea06c17d34a507c9216fe35abadc4",
+    "selection": "Every shipped src/test project; retained 1.x behavior included, removed APIs documented separately.",
+    "repository": "https://github.com/NancyFx/Nancy"
+  },
+  "projects": [
+    {
+      "name": "Nancy",
+      "kind": "package",
+      "path": "src/Nancy",
+      "projects": [
+        "src/Nancy/Nancy.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Authentication.Basic",
+      "kind": "package",
+      "path": "src/Nancy.Authentication.Basic",
+      "projects": [
+        "src/Nancy.Authentication.Basic/Nancy.Authentication.Basic.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Authentication.Forms",
+      "kind": "package",
+      "path": "src/Nancy.Authentication.Forms",
+      "projects": [
+        "src/Nancy.Authentication.Forms/Nancy.Authentication.Forms.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Authentication.Stateless",
+      "kind": "package",
+      "path": "src/Nancy.Authentication.Stateless",
+      "projects": [
+        "src/Nancy.Authentication.Stateless/Nancy.Authentication.Stateless.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Embedded",
+      "kind": "package",
+      "path": "src/Nancy.Embedded",
+      "projects": [
+        "src/Nancy.Embedded/Nancy.Embedded.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Encryption.MachineKey",
+      "kind": "package",
+      "path": "src/Nancy.Encryption.MachineKey",
+      "projects": [
+        "src/Nancy.Encryption.MachineKey/Nancy.Encryption.MachineKey.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Hosting.Aspnet",
+      "kind": "package",
+      "path": "src/Nancy.Hosting.Aspnet",
+      "projects": [
+        "src/Nancy.Hosting.Aspnet/Nancy.Hosting.Aspnet.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Hosting.Self",
+      "kind": "package",
+      "path": "src/Nancy.Hosting.Self",
+      "projects": [
+        "src/Nancy.Hosting.Self/Nancy.Hosting.Self.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Metadata.Modules",
+      "kind": "package",
+      "path": "src/Nancy.Metadata.Modules",
+      "projects": [
+        "src/Nancy.Metadata.Modules/Nancy.Metadata.Modules.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Owin",
+      "kind": "package",
+      "path": "src/Nancy.Owin",
+      "projects": [
+        "src/Nancy.Owin/Nancy.Owin.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Testing",
+      "kind": "package",
+      "path": "src/Nancy.Testing",
+      "projects": [
+        "src/Nancy.Testing/Nancy.Testing.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Validation.DataAnnotations",
+      "kind": "package",
+      "path": "src/Nancy.Validation.DataAnnotations",
+      "projects": [
+        "src/Nancy.Validation.DataAnnotations/Nancy.Validation.DataAnnotations.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Validation.FluentValidation",
+      "kind": "package",
+      "path": "src/Nancy.Validation.FluentValidation",
+      "projects": [
+        "src/Nancy.Validation.FluentValidation/Nancy.Validation.FluentValidation.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.DotLiquid",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.DotLiquid",
+      "projects": [
+        "src/Nancy.ViewEngines.DotLiquid/Nancy.ViewEngines.DotLiquid.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Markdown",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.Markdown",
+      "projects": [
+        "src/Nancy.ViewEngines.Markdown/Nancy.ViewEngines.Markdown.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Nustache",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.Nustache",
+      "projects": [
+        "src/Nancy.ViewEngines.Nustache/Nancy.ViewEngines.Nustache.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Razor",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.Razor",
+      "projects": [
+        "src/Nancy.ViewEngines.Razor/Nancy.ViewEngines.Razor.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Razor.BuildProviders",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.Razor.BuildProviders",
+      "projects": [
+        "src/Nancy.ViewEngines.Razor.BuildProviders/Nancy.ViewEngines.Razor.BuildProviders.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Spark",
+      "kind": "package",
+      "path": "src/Nancy.ViewEngines.Spark",
+      "projects": [
+        "src/Nancy.ViewEngines.Spark/Nancy.ViewEngines.Spark.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.Authentication.Basic.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Authentication.Basic.Tests",
+      "projects": [
+        "test/Nancy.Authentication.Basic.Tests/Nancy.Authentication.Basic.Tests.csproj"
+      ],
+      "fixtures": 2
+    },
+    {
+      "name": "Nancy.Authentication.Forms.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Authentication.Forms.Tests",
+      "projects": [
+        "test/Nancy.Authentication.Forms.Tests/Nancy.Authentication.Forms.Tests.csproj"
+      ],
+      "fixtures": 2
+    },
+    {
+      "name": "Nancy.Embedded.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Embedded.Tests",
+      "projects": [
+        "test/Nancy.Embedded.Tests/Nancy.Embedded.Tests.csproj"
+      ],
+      "fixtures": 1
+    },
+    {
+      "name": "Nancy.Encryption.MachineKey.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Encryption.MachineKey.Tests",
+      "projects": [
+        "test/Nancy.Encryption.MachineKey.Tests/Nancy.Encryption.MachineKey.Tests.csproj"
+      ],
+      "fixtures": 2
+    },
+    {
+      "name": "Nancy.Hosting.Aspnet.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Hosting.Aspnet.Tests",
+      "projects": [
+        "test/Nancy.Hosting.Aspnet.Tests/Nancy.Hosting.Aspnet.Tests.csproj"
+      ],
+      "fixtures": 1
+    },
+    {
+      "name": "Nancy.Hosting.Self.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Hosting.Self.Tests",
+      "projects": [
+        "test/Nancy.Hosting.Self.Tests/Nancy.Hosting.Self.Tests.csproj"
+      ],
+      "fixtures": 3
+    },
+    {
+      "name": "Nancy.Metadata.Modules.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Metadata.Modules.Tests",
+      "projects": [
+        "test/Nancy.Metadata.Modules.Tests/Nancy.Metadata.Modules.Tests.csproj"
+      ],
+      "fixtures": 3
+    },
+    {
+      "name": "Nancy.Owin.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Owin.Tests",
+      "projects": [
+        "test/Nancy.Owin.Tests/Nancy.Owin.Tests.csproj"
+      ],
+      "fixtures": 1
+    },
+    {
+      "name": "Nancy.Testing.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Testing.Tests",
+      "projects": [
+        "test/Nancy.Testing.Tests/Nancy.Testing.Tests.csproj"
+      ],
+      "fixtures": 8
+    },
+    {
+      "name": "Nancy.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Tests",
+      "projects": [
+        "test/Nancy.Tests/Nancy.Tests.csproj"
+      ],
+      "fixtures": 133
+    },
+    {
+      "name": "Nancy.Tests.Functional",
+      "kind": "tests",
+      "path": "test/Nancy.Tests.Functional",
+      "projects": [
+        "test/Nancy.Tests.Functional/Nancy.Tests.Functional.csproj"
+      ],
+      "fixtures": 5
+    },
+    {
+      "name": "Nancy.Validation.DataAnnotations.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Validation.DataAnnotations.Tests",
+      "projects": [
+        "test/Nancy.Validation.DataAnnotations.Tests/Nancy.Validation.DataAnnotations.Tests.csproj"
+      ],
+      "fixtures": 4
+    },
+    {
+      "name": "Nancy.Validation.FluentValidation.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.Validation.FluentValidation.Tests",
+      "projects": [
+        "test/Nancy.Validation.FluentValidation.Tests/Nancy.Validation.FluentValidation.Tests.csproj"
+      ],
+      "fixtures": 3
+    },
+    {
+      "name": "Nancy.ViewEngines.DotLiquid.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.ViewEngines.DotLiquid.Tests",
+      "projects": [
+        "test/Nancy.ViewEngines.DotLiquid.Tests/Nancy.ViewEngines.DotLiquid.Tests.csproj"
+      ],
+      "fixtures": 4
+    },
+    {
+      "name": "Nancy.ViewEngines.Markdown.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.ViewEngines.Markdown.Tests",
+      "projects": [
+        "test/Nancy.ViewEngines.Markdown.Tests/Nancy.ViewEngines.Markdown.Tests.csproj"
+      ],
+      "fixtures": 2
+    },
+    {
+      "name": "Nancy.ViewEngines.Razor.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.ViewEngines.Razor.Tests",
+      "projects": [
+        "test/Nancy.ViewEngines.Razor.Tests/Nancy.ViewEngines.Razor.Tests.csproj"
+      ],
+      "fixtures": 2
+    },
+    {
+      "name": "Nancy.ViewEngines.Razor.Tests.Models",
+      "kind": "tests",
+      "path": "test/Nancy.ViewEngines.Razor.Tests.Models",
+      "projects": [
+        "test/Nancy.ViewEngines.Razor.Tests.Models/Nancy.ViewEngines.Razor.Tests.Models.csproj"
+      ],
+      "fixtures": 0
+    },
+    {
+      "name": "Nancy.ViewEngines.Spark.Tests",
+      "kind": "tests",
+      "path": "test/Nancy.ViewEngines.Spark.Tests",
+      "projects": [
+        "test/Nancy.ViewEngines.Spark.Tests/Nancy.ViewEngines.Spark.Tests.csproj"
+      ],
+      "fixtures": 2
+    }
+  ],
+  "features": [
+    {
+      "id": "baseline",
+      "title": "Specify Nancy 2.x behavior and maintain a feature-to-test parity matrix",
+      "issue": 84,
+      "owner": "foundation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test"
+      ],
+      "packages": [],
+      "contract": [
+        "Pin Nancy v2.0.0 (dbdbe9428caea06c17d34a507c9216fe35abadc4) as the reference and inventory its core, shipped packages and test projects",
+        "Include inherited 1.x features still present in 2.x and additions in 2.x; exclude features removed before that release",
+        "Record observable behavior, Go API equivalents, deliberate differences and ownership; reconcile wiki examples against tagged source and tests, rather than using old syntax as a specification"
+      ],
+      "test_scenarios": [
+        "Give every matrix row a source reference, implementing issue and executable test target",
+        "Define representative golden request/response scenarios, including rejected requests and failure paths",
+        "Validate that the inventory includes every shipped 2.x package; use the source inventory when wiki pages are incomplete"
+      ],
+      "target": {
+        "file": "parity/baseline_test.go",
+        "name": "TestBaseline"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/84",
+      "upstream_test_gap": "Go inventory policy has no upstream executable equivalent; the fixture is a representative dispatch contract only."
+    },
+    {
+      "id": "app",
+      "title": "Expose a reusable Tower application service",
+      "issue": 4,
+      "owner": "foundation",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/INancyEngine.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyEngine.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Introduce the smallest reusable application builder and service boundary over standard HTTP request/response types",
+        "Keep application dispatch independent of sockets and retain the existing hello-world example",
+        "Specify concurrent reuse, request cancellation and error conversion through net/http.Handler and ordinary Go middleware."
+      ],
+      "test_scenarios": [
+        "Dispatch hello world without a listening socket",
+        "Exercise concurrent reuse, canceled requests and failing middleware",
+        "Run a net/http middleware wrapper around the application"
+      ],
+      "target": {
+        "file": "modules_test.go",
+        "name": "TestContextAndConcurrentApplicationReuse"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/4"
+    },
+    {
+      "id": "context",
+      "title": "Implement request context and typed parameter access",
+      "issue": 5,
+      "owner": "foundation",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyContext.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Request.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Url.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide request metadata, resolved route, response state and per-request extension storage",
+        "Offer a Go equivalent of DynamicDictionary with explicit missing, null, conversion and multivalue behavior",
+        "Preserve raw URL/query information separately from decoded values and prevent state leaking between requests"
+      ],
+      "test_scenarios": [
+        "Cover absent, empty, malformed, repeated and Unicode values with conversion errors",
+        "Run simultaneous requests carrying different extension values",
+        "Assert URL escaping and query parsing do not double-decode input"
+      ],
+      "target": {
+        "file": "greetings_test.go",
+        "name": "TestParametersAreDecodedOnceAfterRouteMatching"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DynamicDictionaryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyContextFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/RequestFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/5"
+    },
+    {
+      "id": "response",
+      "title": "Define response conversion and HTTP metadata contracts",
+      "issue": 6,
+      "owner": "foundation",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Response.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ResponseExtensions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpLinkBuilder.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Url.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support ergonomic text, bytes, empty/status and explicit response results without changing their wire semantics",
+        "Define header, content-type, status and repeated-header behavior and a fallible conversion path",
+        "Add URL/path expansion and HTTP link builders with application-base awareness"
+      ],
+      "test_scenarios": [
+        "Assert status, exact bytes, content type, custom and repeated headers",
+        "Exercise invalid status/header data and empty-body statuses",
+        "Check relative/base-prefixed URLs and link escaping using golden examples"
+      ],
+      "target": {
+        "file": "responses_test.go",
+        "name": "TestResponseConversionSignatures"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpLinkBuilderFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ResponseExtensionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ResponseFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/6"
+    },
+    {
+      "id": "browser",
+      "title": "Build an in-memory application testing client",
+      "issue": 7,
+      "owner": "testing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Testing",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests"
+      ],
+      "packages": [
+        "Nancy.Testing"
+      ],
+      "contract": [
+        "Provide a request builder and response assertions usable against the complete application service",
+        "Configure headers, query, body, cookies, secure scheme and dependency overrides without network access",
+        "Keep integration tests deterministic and usable by downstream Nancygx applications"
+      ],
+      "test_scenarios": [
+        "Verify each request builder input reaches the application unchanged",
+        "Cover successful responses, errors, missing routes and dependency overrides",
+        "Add a documented downstream-style test that uses only public APIs"
+      ],
+      "target": {
+        "file": "parity/browser_test.go",
+        "name": "TestBrowser"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserContextExtensionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/7"
+    },
+    {
+      "id": "modules",
+      "title": "Register modules and reusable extension catalogs",
+      "issue": 8,
+      "owner": "foundation",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/INancyModuleCatalog.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/DefaultTypeCatalog.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide module identity, base path, route collection and a factory for request-time module state",
+        "Replace assembly scanning with explicit, ergonomic Go registration and stable overrides",
+        "Support modules and extensions exported by another package; document deterministic ordering and startup validation"
+      ],
+      "test_scenarios": [
+        "Register multiple modules, external-package fixtures and shared path prefixes",
+        "Reject duplicate identities and invalid module declarations with actionable errors",
+        "Verify registration runs once and mutable request state is not shared accidentally"
+      ],
+      "target": {
+        "file": "modules_test.go",
+        "name": "TestIndependentModulesKeepTheirPrefixes"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DefaultNancyBootstrapperModuleCatalogFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/8"
+    },
+    {
+      "id": "routes",
+      "title": "Implement module-scoped literal routes and HTTP verbs",
+      "issue": 9,
+      "owner": "routing",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Define low-ceremony method/path/handler registration following Nancy 2.x method-based routing concepts",
+        "Support GET, POST, PUT, PATCH, DELETE, HEAD and OPTIONS and compose module base paths",
+        "Produce correct not-found and method-not-allowed outcomes across modules"
+      ],
+      "test_scenarios": [
+        "Exercise every supported verb at root and non-root module paths",
+        "Cover path match with wrong verb, unknown path and query strings on a matching path",
+        "Keep the original hello-world behavior as a regression test"
+      ],
+      "target": {
+        "file": "modules_test.go",
+        "name": "TestLiteralPathsAreExactAndQueriesDoNotAffectMatching"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/9"
+    },
+    {
+      "id": "captures",
+      "title": "Capture route parameters and decode paths safely",
+      "issue": 10,
+      "owner": "routing",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/CaptureNode.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Implement named capture segments and access through the request context",
+        "Specify segment splitting, percent decoding, encoded slash behavior and Unicode",
+        "Retain original path data for diagnostics and error messages"
+      ],
+      "test_scenarios": [
+        "Test multiple parameters, empty segments, Unicode and escaped characters",
+        "Reject malformed percent encoding and verify encoded separators do not change routing unexpectedly",
+        "Property-test capture extraction and URL round trips"
+      ],
+      "target": {
+        "file": "greetings_test.go",
+        "name": "TestParametersAreDecodedOnceAfterRouteMatching"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteSegmentExtractorFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/10"
+    },
+    {
+      "id": "optional",
+      "title": "Support optional route captures and default values",
+      "issue": 11,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/OptionalCaptureNode.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/CaptureNodeWithDefaultValue.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Implement optional captures and their default-value syntax from Nancy 2.x",
+        "Define omitted versus empty captures and interactions with module prefixes and following segments",
+        "Validate ambiguous or malformed declarations during application construction"
+      ],
+      "test_scenarios": [
+        "Cover provided, omitted, empty and defaulted values",
+        "Test optional captures next to literals and other captures",
+        "Reject invalid optional/default syntax and lock selection behavior with golden cases"
+      ],
+      "target": {
+        "file": "parity/optional_test.go",
+        "name": "TestOptional"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/11"
+    },
+    {
+      "id": "greedy",
+      "title": "Implement greedy route captures",
+      "issue": 12,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/GreedyCaptureNode.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support wildcard captures spanning path segments, including documented trailing-literal cases",
+        "Preserve capture content and distinguish ordinary and greedy captures",
+        "Define empty captures and conflict resolution with more specific routes"
+      ],
+      "test_scenarios": [
+        "Cover zero, one and many captured segments and suffix literals",
+        "Exercise encoded separators and Unicode paths",
+        "Verify literal and constrained alternatives win according to the routing specification"
+      ],
+      "target": {
+        "file": "parity/greedy_test.go",
+        "name": "TestGreedy"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/12"
+    },
+    {
+      "id": "regex",
+      "title": "Implement regex and composite route segments",
+      "issue": 13,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/RegExNode.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/GreedyRegExCaptureNode.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Trie/Nodes/CaptureNodeWithMultipleParameters.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support named regex captures, noncapturing matches, mixed literal/capture segments and greedy regex patterns",
+        "Define the Go regex dialect boundary and actionable errors for unsupported .NET constructs",
+        "Compile patterns at startup and bound matching work for untrusted paths"
+      ],
+      "test_scenarios": [
+        "Exercise named captures, file.extension patterns, multiple captures and whole-path regex cases",
+        "Reject invalid patterns and unsupported syntax deterministically",
+        "Include adversarial long-path and pattern tests and cross-check selected 2.x fixtures"
+      ],
+      "target": {
+        "file": "parity/regex_test.go",
+        "name": "TestRegex"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/13"
+    },
+    {
+      "id": "constraints",
+      "title": "Implement built-in and custom route constraints",
+      "issue": 80,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/Constraints",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Cover the 2.x constraint inventory: int, long, decimal, guid, bool, alpha, datetime and formatted datetime, min, max, range, minlength, maxlength, length and version",
+        "Allow parameterized user constraints returning typed matched values",
+        "Document culture, overflow and interval boundary semantics against 2.x fixtures"
+      ],
+      "test_scenarios": [
+        "Use table-driven positive, negative and boundary cases for every built-in constraint",
+        "Cover overflow, invalid constraint arguments, Unicode length and date formats",
+        "Verify a custom constraint changes route selection and propagates its converted value"
+      ],
+      "target": {
+        "file": "parity/constraints_test.go",
+        "name": "TestConstraints"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteResolverFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/80"
+    },
+    {
+      "id": "selection",
+      "title": "Specify route scoring, predicates and ambiguity handling",
+      "issue": 79,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRouteResolver.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Implement 2.x specificity scoring and context-based route conditions",
+        "Define stable tie handling across modules and preserve declared order where required",
+        "Avoid running nonselected handlers and expose useful ambiguity diagnostics"
+      ],
+      "test_scenarios": [
+        "Reproduce literal/capture/constraint/greedy conflicts from Nancy 2.x test cases",
+        "Exercise true, false and failing route predicates",
+        "Assert results are stable across application rebuilds and module registrations"
+      ],
+      "target": {
+        "file": "parity/selection_test.go",
+        "name": "TestSelection"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/ConstraintNodeRouteScoringFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/79"
+    },
+    {
+      "id": "methods",
+      "title": "Implement automatic HEAD, OPTIONS and Allow behavior",
+      "issue": 78,
+      "owner": "routing",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HeadResponse.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/OptionsRoute.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/MethodNotAllowedRoute.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Match Nancy 2.x automatic HEAD handling for GET routes and configurable explicit HEAD routing",
+        "Generate OPTIONS and method-not-allowed responses with the correct method set",
+        "Suppress response bodies for HEAD while preserving appropriate headers and status"
+      ],
+      "test_scenarios": [
+        "Compare GET and HEAD metadata and ensure no HEAD body is emitted",
+        "Exercise explicit HEAD overrides and routes declaring different method sets",
+        "Verify OPTIONS and 405 Allow headers across multiple modules"
+      ],
+      "target": {
+        "file": "methods_test.go",
+        "name": "TestOptionsAnd405AdvertiseDeclaredMethodsAcrossModules"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HeadResponseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyOptionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/78"
+    },
+    {
+      "id": "routeconfig",
+      "title": "Expose routing configuration and replaceable resolver components",
+      "issue": 77,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/RouteConfiguration.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/IRouteResolver.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/RouteCache.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Implement route case-sensitivity and path-normalization settings from the 2.x configuration surface",
+        "Provide public resolver/matcher extension points and startup-built route caches",
+        "Specify cache identity, invalidation and immutable application configuration"
+      ],
+      "test_scenarios": [
+        "Exercise case policy, trailing slashes and application base paths",
+        "Plug in a custom resolver without bypassing context or pipelines",
+        "Assert route caches do not leak between independently configured applications"
+      ],
+      "target": {
+        "file": "parity/routeconfig_test.go",
+        "name": "TestRouteconfig"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRequestDispatcherFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/77"
+    },
+    {
+      "id": "metadata",
+      "title": "Implement route descriptions and metadata modules",
+      "issue": 76,
+      "owner": "routing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Metadata.Modules",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/RouteDescription.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/RouteMetadata.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Metadata.Modules.Tests"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Metadata.Modules"
+      ],
+      "contract": [
+        "Expose method, pattern, module and user metadata for resolved routes",
+        "Implement the behavior of the Nancy.Metadata.Modules extension using Go registration",
+        "Make metadata available to diagnostics, tests and instrumentation without invoking handlers"
+      ],
+      "test_scenarios": [
+        "Register metadata for matching and nonmatching routes and verify lookup results",
+        "Cover conflicting metadata registrations and module prefixes",
+        "Assert instrumentation sees route templates rather than unbounded concrete paths"
+      ],
+      "target": {
+        "file": "parity/metadata_test.go",
+        "name": "TestMetadata"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Metadata.Modules.Tests/MetadataModuleRouteMetadataProviderFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/RouteDescriptionFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/76"
+    },
+    {
+      "id": "config",
+      "title": "Implement the Nancy 2.x configuration environment",
+      "issue": 75,
+      "owner": "lifecycle",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Configuration"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide typed immutable component configuration, user overrides and default providers",
+        "Cover JSON, XML, views, routing, tracing, diagnostics and custom configuration categories without legacy global StaticConfiguration APIs",
+        "Validate configuration at build time and define missing/duplicate key behavior"
+      ],
+      "test_scenarios": [
+        "Test defaults, overrides, duplicate keys, missing values and custom component configuration",
+        "Build two applications with conflicting settings and verify isolation",
+        "Assert invalid configuration fails before requests are accepted"
+      ],
+      "target": {
+        "file": "parity/config_test.go",
+        "name": "TestConfig"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Configuration/DefaultNancyEnvironmentConfiguratorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Configuration/DefaultNancyEnvironmentFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/75"
+    },
+    {
+      "id": "bootstrap",
+      "title": "Implement startup hooks and application/request lifetimes",
+      "issue": 74,
+      "owner": "lifecycle",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Bootstrapper"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Define initialization, application startup, request startup and teardown ordering",
+        "Build extension catalogs and caches once and expose configuration override points",
+        "Guarantee shutdown/disposal behavior when startup partially fails"
+      ],
+      "test_scenarios": [
+        "Record and assert lifecycle event order and exactly-once application startup",
+        "Cover initialization errors and cleanup after partially constructed applications",
+        "Verify request startup occurs for the intended lifecycle paths"
+      ],
+      "target": {
+        "file": "parity/bootstrap_test.go",
+        "name": "TestBootstrap"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/NancyBootstrapperBaseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/NancyBootstrapperWithRequestContainerBaseFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/74"
+    },
+    {
+      "id": "state",
+      "title": "Provide application state, request state and dependency factories",
+      "issue": 73,
+      "owner": "lifecycle",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Bootstrapper"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Implement application-singleton, per-request and transient state/dependency semantics",
+        "Supply module factories and explicit overrides as Go equivalents of bootstrapper/container customization",
+        "Support third-party resolver adapters without forcing a particular DI container"
+      ],
+      "test_scenarios": [
+        "Compare dependency identities across requests and within one request",
+        "Exercise constructor/factory errors, overrides and drop ordering",
+        "Run concurrent requests proving isolation of request-scoped values"
+      ],
+      "target": {
+        "file": "parity/state_test.go",
+        "name": "TestState"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/InstanceRegistrationFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/TypeRegistrationFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/73"
+    },
+    {
+      "id": "globalhooks",
+      "title": "Implement application Before, After and OnError pipelines",
+      "issue": 72,
+      "owner": "lifecycle",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NamedPipelineBase.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyEngine.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Add ordered named application hooks with insertion, removal and replacement",
+        "Support before-hook short circuits, after-hook response mutation and error-to-response handling",
+        "Publish a precise lifecycle trace including static responses, routing failures and error handlers"
+      ],
+      "test_scenarios": [
+        "Assert hook ordering on success, 404, 405, short circuit and error paths",
+        "Ensure skipped route handlers never execute after a before response",
+        "Test hook registration changes and failures inside before, after and error hooks"
+      ],
+      "target": {
+        "file": "parity/globalhooks_test.go",
+        "name": "TestGlobalhooks"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/AfterPipelineFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/BeforePipelineFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Bootstrapper/PipelinesFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ErrorPipelineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/72"
+    },
+    {
+      "id": "modulehooks",
+      "title": "Implement module hooks and Go middleware interoperability",
+      "issue": 71,
+      "owner": "lifecycle",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRequestDispatcher.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide module-scoped before/after hooks and scoped middleware composition",
+        "Define ordering relative to global hooks, route selection and dependency resolution",
+        "Retain ordinary net/http layers as supported extension points around the application and individual modules"
+      ],
+      "test_scenarios": [
+        "Record global/module/handler/net/http middleware event order",
+        "Cover module short circuit, response mutation and module errors",
+        "Verify one module's hooks never run for a different module"
+      ],
+      "target": {
+        "file": "greetings_test.go",
+        "name": "TestBeforeHooksAreOrderedAndApplyToEarlierAndLaterRoutes"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultNancyModuleBuilderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/71"
+    },
+    {
+      "id": "errors",
+      "title": "Implement status handlers and safe application error responses",
+      "issue": 70,
+      "owner": "lifecycle",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/IStatusCodeHandler.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ErrorHandling",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/RequestExecutionException.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide replaceable status-code handlers and custom error-page responses",
+        "Map handler, binding, rendering and pipeline failures through a documented error contract",
+        "Separate development traces from production-safe responses and prevent recursive error rendering"
+      ],
+      "test_scenarios": [
+        "Cover custom 404/405/500 handlers and failures in the error handler itself",
+        "Assert internal details and secrets are absent from production responses",
+        "Verify custom error rendering works in release builds and preserves intentional responses"
+      ],
+      "target": {
+        "file": "responses_test.go",
+        "name": "TestErrorsAndPanicsDoNotExposeSecrets"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ErrorHandling/DefaultStatusCodeHandlerFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ErrorPipelineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/70"
+    },
+    {
+      "id": "async",
+      "title": "Implement async hooks, cancellation and readiness propagation",
+      "issue": 69,
+      "owner": "lifecycle",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/AsyncNamedPipelineBase.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Routing/DefaultRouteInvoker.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support async route and pipeline functions through the same public contracts",
+        "Propagate cancellation and timeouts through request context and downstream services",
+        "Define net/http readiness, overload and cancellation cleanup semantics without blocking the executor"
+      ],
+      "test_scenarios": [
+        "Use deterministic synchronization to test cancellation during a route and a hook",
+        "Exercise pending readiness, service errors and timeout cleanup",
+        "Verify cancelled requests release request-scoped resources and do not corrupt concurrent requests"
+      ],
+      "target": {
+        "file": "responses_test.go",
+        "name": "TestContextPreservesStandardCancellation"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteInvokerFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/69",
+      "upstream_test_gap": "Invocation fixtures establish Nancy async dispatch context; Go cancellation/readiness semantics require separate tests."
+    },
+    {
+      "id": "queryform",
+      "title": "Bind route, query and URL-encoded form values to typed models",
+      "issue": 68,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpMultipart.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Bind named route values, query parameters and URL-encoded fields with a documented precedence",
+        "Support repeated keys, nested values, lists, indexed bracket/underscore collection forms and primitive conversions",
+        "Preserve missing versus empty values and return field-specific errors"
+      ],
+      "test_scenarios": [
+        "Exercise precedence conflicts across sources and checkbox/boolean behavior",
+        "Cover nested models, repeated lists, both indexed form styles and empty values",
+        "Test invalid UTF-8/encoding, numeric overflow and per-field conversion failures"
+      ],
+      "target": {
+        "file": "parity/queryform_test.go",
+        "name": "TestQueryform"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBinderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/68"
+    },
+    {
+      "id": "jsonbind",
+      "title": "Implement JSON body deserialization and limits",
+      "issue": 67,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBodyDeserializers",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Json"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Select JSON deserialization for the media types and structured suffixes supported by 2.x",
+        "Bind nested models, collections, primitives and custom converted values",
+        "Configure payload limits and return useful malformed/unsupported payload errors"
+      ],
+      "test_scenarios": [
+        "Cover application/json, text/json, vendor +json and charset parameters",
+        "Test malformed/truncated data, empty/null bodies, depth and byte limits",
+        "Check body consumption and error mapping through a complete application request"
+      ],
+      "target": {
+        "file": "parity/jsonbind_test.go",
+        "name": "TestJsonbind"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBodyDeserializers/JsonBodyDeserializerFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/67"
+    },
+    {
+      "id": "xmlbind",
+      "title": "Implement XML body deserialization and limits",
+      "issue": 66,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Xml",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBodyDeserializers"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support XML and +xml media types and a typed mapping documented against the 2.x serializer contracts",
+        "Define names, attributes, collections and custom conversion boundaries",
+        "Reject unsafe entity expansion and enforce byte/depth limits"
+      ],
+      "test_scenarios": [
+        "Round-trip representative nested models and collections",
+        "Exercise media-type selection, namespaces, malformed/truncated documents and missing fields",
+        "Test external entities and expansion payloads cannot read files or perform network access"
+      ],
+      "target": {
+        "file": "parity/xmlbind_test.go",
+        "name": "TestXmlbind"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBodyDeserializers/XmlBodyDeserializerfixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/66"
+    },
+    {
+      "id": "multipart",
+      "title": "Implement multipart forms and uploaded-file streams",
+      "issue": 65,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpFile.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpMultipart.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Parse multipart fields and expose uploaded filenames, content type and readable bodies",
+        "Support nonseekable inputs and define buffering/spooling, ownership and cleanup",
+        "Enforce aggregate, part-count and per-file limits without trusting client filenames"
+      ],
+      "test_scenarios": [
+        "Test multiple files and repeated fields, binary payloads and chunked input",
+        "Cover missing/quoted boundaries, truncated parts and oversized uploads",
+        "Assert cancellation cleans temporary resources and filenames cannot escape upload directories"
+      ],
+      "target": {
+        "file": "parity/multipart_test.go",
+        "name": "TestMultipart"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartBoundaryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartBufferFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/65"
+    },
+    {
+      "id": "bindpolicy",
+      "title": "Implement BindTo, binding policies and overposting protection",
+      "issue": 64,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/BindingConfig.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBinder.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support binding into existing models with explicit overwrite/no-overwrite policies",
+        "Implement body-only, ignore-errors and field exclusion behavior using typed Go configuration",
+        "Define partial update semantics and protect server-owned fields in nested models and collections"
+      ],
+      "test_scenarios": [
+        "Test body-only without a body, prepopulated fields and no-overwrite behavior",
+        "Assert excluded fields stay untouched across every enabled input source",
+        "Cover partial errors, nested exclusions and collections without silent data loss"
+      ],
+      "target": {
+        "file": "parity/bindpolicy_test.go",
+        "name": "TestBindpolicy"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBinderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/64"
+    },
+    {
+      "id": "custombind",
+      "title": "Expose custom binders, field-name converters and deserializers",
+      "issue": 63,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultFieldNameConverter.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide registration and selection contracts for model binders, body deserializers and value converters",
+        "Support aliases/naming conventions and deterministic user-over-default precedence",
+        "Preserve request state and clear errors when no binder can handle a model/media type"
+      ],
+      "test_scenarios": [
+        "Use a custom model binder, custom media type and field alias in downstream-style tests",
+        "Cover competing registrations, missing binders and converter errors",
+        "Assert built-in behavior remains unchanged when an unrelated extension is registered"
+      ],
+      "target": {
+        "file": "parity/custombind_test.go",
+        "name": "TestCustombind"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultFieldNameConverterFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultModelBinderLocatorFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/63"
+    },
+    {
+      "id": "validation",
+      "title": "Implement validation contracts and bind-and-validate helpers",
+      "issue": 62,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Validation",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Define validator registration, composed validators, field-level validation results and bind/validate convenience methods",
+        "Support multiple errors, model-level errors, custom messages and localization hooks",
+        "Return structured client failures without invoking the protected business handler on invalid input"
+      ],
+      "test_scenarios": [
+        "Test valid/invalid models, multiple validators and missing validator behavior",
+        "Verify invalid input cannot execute handler side effects",
+        "Exercise custom messages, nested field paths and explicit versus combined binding/validation"
+      ],
+      "target": {
+        "file": "parity/validation_test.go",
+        "name": "TestValidation"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation/CompositeValidatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation/DefaultValidatorLocatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation/ModuleExtensionsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/62"
+    },
+    {
+      "id": "validationadapters",
+      "title": "Provide equivalents of DataAnnotations and FluentValidation integrations",
+      "issue": 61,
+      "owner": "binding",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Validation.DataAnnotations",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Validation.FluentValidation",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.DataAnnotations.Tests",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.FluentValidation.Tests"
+      ],
+      "packages": [
+        "Nancy.Validation.DataAnnotations",
+        "Nancy.Validation.FluentValidation"
+      ],
+      "contract": [
+        "Offer declarative field validation and composable fluent/custom rules matching the roles of both shipped 2.x integrations",
+        "Keep the core validator contract independent of a specific Go validation library",
+        "Register validators from another package explicitly and document migration of common Nancy rules"
+      ],
+      "test_scenarios": [
+        "Port representative required, length, range and composed-rule scenarios from both package test suites",
+        "Verify nested models, custom rules and multiple failures",
+        "Test external-package registration and documented missing-validator diagnostics"
+      ],
+      "target": {
+        "file": "parity/validationadapters_test.go",
+        "name": "TestValidationadapters"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.DataAnnotations.Tests/DataAnnotationsValidatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.FluentValidation.Tests/FluentValidationValidatorFactoryFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/61"
+    },
+    {
+      "id": "formatters",
+      "title": "Implement text, HTML, JSON, XML, redirect and attachment formatters",
+      "issue": 60,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/FormatterExtensions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ResponseExtensions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Add explicit response helpers equivalent to the 2.x formatter and response extensions",
+        "Support content types, text encodings, redirect variants, attachment filenames and status/header overrides",
+        "Bypass automatic negotiation for explicitly constructed responses"
+      ],
+      "test_scenarios": [
+        "Assert exact bytes, charset, status and headers for each formatter",
+        "Round-trip JSON/XML representative data and cover serialization failures",
+        "Test relative redirects, attachment filename escaping and precedence of explicit response metadata"
+      ],
+      "target": {
+        "file": "parity/formatters_test.go",
+        "name": "TestFormatters"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DefaultResponseFormatterFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/TextResponseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/XmlFormatterExtensionsFixtures.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/60"
+    },
+    {
+      "id": "serializers",
+      "title": "Expose serializer factories and custom representation converters",
+      "issue": 59,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ISerializerFactory.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/IObjectSerializer.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide serializer selection and custom structured/primitive conversion hooks",
+        "Define naming, dates, null values, enums, collections and configuration overrides",
+        "Share supported conversions between response formatting and body binding where their contracts permit"
+      ],
+      "test_scenarios": [
+        "Round-trip custom date and value-object representations",
+        "Cover serializer selection, user overrides and recursive model failures",
+        "Compare wire-format fixtures against the pinned 2.x serializer behavior and document chosen Go differences"
+      ],
+      "target": {
+        "file": "parity/serializers_test.go",
+        "name": "TestSerializers"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DefaultSerializerFactoryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/JsonSerializerFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/DefaultJsonSerializerFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/59"
+    },
+    {
+      "id": "negotiation",
+      "title": "Implement Accept negotiation and response processors",
+      "issue": 58,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/Negotiation",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/Negotiation"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide model/media matching response processors and select by 2.x processor precedence",
+        "Implement media ranges, quality values, wildcards and supported structured suffixes",
+        "Return the specified fallback or 406 response and emit correct Vary/Link metadata"
+      ],
+      "test_scenarios": [
+        "Use table-driven competing Accept/model cases including q=0, wildcards and vendor types",
+        "Cover malformed/missing Accept, equal matches, unsupported models and no acceptable representation",
+        "Assert explicit responses bypass processors and caches receive the right Vary headers"
+      ],
+      "target": {
+        "file": "parity/negotiation_test.go",
+        "name": "TestNegotiation"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/Negotiation/DefaultResponseNegotiatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/ContentNegotiationFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/58"
+    },
+    {
+      "id": "negotiatebuilder",
+      "title": "Add per-route negotiation controls",
+      "issue": 57,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NegotiatorExtensions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/Negotiation/NegotiationContext.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support default and media-specific models, named views, allowed media ranges and full negotiation",
+        "Apply explicit status and response headers after representation selection",
+        "Define a low-ceremony Go builder without erasing error or ownership behavior"
+      ],
+      "test_scenarios": [
+        "Exercise every control alone and in combination",
+        "Verify media-specific fallback, restrictive allowed ranges and explicit header/status precedence",
+        "Test errors from a selected processor reach the application error pipeline"
+      ],
+      "target": {
+        "file": "parity/negotiatebuilder_test.go",
+        "name": "TestNegotiatebuilder"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/Negotiation/DefaultResponseNegotiatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/ContentNegotiationFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/57"
+    },
+    {
+      "id": "extensionnegotiation",
+      "title": "Implement extension mappings and Accept coercion conventions",
+      "issue": 56,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Conventions",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/Negotiation"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support processor-defined URL extensions and restore normal routing if extension-based resolution fails",
+        "Provide configurable blank-header/browser/HTML coercion conventions retained in 2.x",
+        "Keep original request data for diagnostics and define extension/coercion precedence"
+      ],
+      "test_scenarios": [
+        "Compare /resource.json and Accept-based requests",
+        "Cover literal filenames, unmatched stripped routes and unknown extensions",
+        "Verify enabled/disabled/custom coercions and headers with explicit quality exclusions"
+      ],
+      "target": {
+        "file": "parity/extensionnegotiation_test.go",
+        "name": "TestExtensionnegotiation"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Conventions/DefaultAcceptHeaderCoercionConventionsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/56"
+    },
+    {
+      "id": "streaming",
+      "title": "Implement streamed, file and materialized response bodies",
+      "issue": 55,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/StreamResponse.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/GenericFileResponse.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/MaterialisingResponse.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide owned stream/factory responses, lazy file opening and buffered materialization when requested",
+        "Propagate backpressure and define content-length/chunked and failure-before/after-headers behavior",
+        "Release body resources on completion, disconnect and cancellation"
+      ],
+      "test_scenarios": [
+        "Stream multiple chunks through the real HTTP adapter and verify exact bytes",
+        "Exercise missing files, read failures, early disconnect and cancellation",
+        "Verify large responses stay bounded in memory and HEAD does not consume a stream unnecessarily"
+      ],
+      "target": {
+        "file": "parity/streaming_test.go",
+        "name": "TestStreaming"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Responses/MaterialisingResponseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/GenericFileResponseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/StreamResponseFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/55"
+    },
+    {
+      "id": "httphelpers",
+      "title": "Implement caching helpers and opt-in JSONP responses",
+      "issue": 54,
+      "owner": "responses",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Helpers/CacheHelpers.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Jsonp.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/JsonpApplicationStartup.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Helpers/CacheHelpersFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Port the 2.x cache helper contracts for conditional requests and cache-control metadata",
+        "Provide the retained JSONP feature as an explicitly enabled integration with validated callback names",
+        "Document which response types and methods are eligible for caching and callback wrapping"
+      ],
+      "test_scenarios": [
+        "Test matching/nonmatching validators and bodyless conditional responses",
+        "Test valid and malicious JSONP callback inputs and opt-in boundaries",
+        "Verify JSONP/content-type/cache headers cannot corrupt an explicit response"
+      ],
+      "target": {
+        "file": "parity/httphelpers_test.go",
+        "name": "TestHttphelpers"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Helpers/CacheHelpersFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/54"
+    },
+    {
+      "id": "viewcontract",
+      "title": "Implement view rendering and engine extension contracts",
+      "issue": 53,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide view model/render context, engine registration, initialization and result conversion",
+        "Keep engine-level shared caches free of request-specific state",
+        "Integrate explicit views and negotiated HTML responses through the same rendering pipeline"
+      ],
+      "test_scenarios": [
+        "Register a minimal custom engine and render it explicitly and through negotiation",
+        "Verify engine initialization, failures and concurrent request isolation",
+        "Exercise missing/unsupported engines and assert error response behavior"
+      ],
+      "target": {
+        "file": "parity/viewcontract_test.go",
+        "name": "TestViewcontract"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultRenderContextFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewFactoryFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/53"
+    },
+    {
+      "id": "viewlocations",
+      "title": "Implement view discovery, location conventions and caches",
+      "issue": 52,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support root, Views, module-path and module-name conventions, explicit extensions and model-derived names",
+        "Provide filesystem and resource location providers and deterministic ambiguity handling",
+        "Define lookup/compile cache lifetime and missing-view diagnostics"
+      ],
+      "test_scenarios": [
+        "Port each default location convention and CustomerModel-to-Customer inference case",
+        "Test duplicate names across extensions, explicit paths and missing views",
+        "Ensure caches do not leak models/cultures between requests or applications"
+      ],
+      "target": {
+        "file": "parity/viewlocations_test.go",
+        "name": "TestViewlocations"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Conventions/DefaultViewLocationConventionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewLocatorFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/52"
+    },
+    {
+      "id": "ssvebasic",
+      "title": "Provide lightweight templates with MiniJinja and document SSVE migration",
+      "issue": 51,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines/SuperSimpleViewEngine"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide model/current values, nested properties, loops and boolean/collection conditionals through an existing Go template engine; selection remains pending.",
+        "Use the existing engine for escaping, delimiters and missing-property behavior; document SSVE syntax migration",
+        "Reuse the established parser and bounded runtime rather than maintaining a custom template interpreter"
+      ],
+      "test_scenarios": [
+        "Port representative SSVE rendered-output fixtures using migrated Go templates.",
+        "Cover missing/null properties, empty collections and excessive nesting",
+        "Test encoding and malformed/unclosed templates with hostile input values"
+      ],
+      "adaptations": [
+        "Use existing Go template engines for capability equivalents; engine selection and syntax migration remain pending. Exact legacy SSVE compatibility is owned by Go #81 (https://github.com/kunjee17/nancygx/issues/81)."
+      ],
+      "target": {
+        "file": "parity/ssvebasic_test.go",
+        "name": "TestSsvebasic"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/SuperSimpleViewEngineTests.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/51"
+    },
+    {
+      "id": "ssvecomposition",
+      "title": "Provide view composition and extension hooks through existing template engines",
+      "issue": 50,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines/SuperSimpleViewEngine"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support partial model propagation, layouts/sections and application path expansion",
+        "Provide application helper and anti-forgery rendering integration hooks through existing template engines",
+        "Bound recursive includes and keep rendered tokens/request state out of shared caches"
+      ],
+      "test_scenarios": [
+        "Render partials, layouts and sections with independent and inherited models",
+        "Cover missing sections/partials, recursive includes and base-path expansion",
+        "Test application helpers and per-request anti-forgery integration before the security provider lands"
+      ],
+      "adaptations": [
+        "Use existing Go template engines for capability equivalents; engine selection and syntax migration remain pending. Exact legacy SSVE compatibility is owned by Go #81 (https://github.com/kunjee17/nancygx/issues/81)."
+      ],
+      "target": {
+        "file": "parity/ssvecomposition_test.go",
+        "name": "TestSsvecomposition"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/SuperSimpleViewEngineTests.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/50"
+    },
+    {
+      "id": "razor",
+      "title": "Provide the Go equivalent of the Nancy Razor integration",
+      "issue": 49,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.Razor",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Razor.Tests"
+      ],
+      "packages": [
+        "Nancy.ViewEngines.Razor"
+      ],
+      "contract": [
+        "Specify and implement a Razor-family adapter for typed models, layouts, sections, partials, helpers, encoding and localization hooks",
+        "Document how Go templates replace C#/Roslyn execution; separate observable view behavior from .NET syntax/runtime compatibility",
+        "Keep engine-specific configuration and caching behind the public view contract"
+      ],
+      "test_scenarios": [
+        "Port representative rendered-output fixtures from Nancy.ViewEngines.Razor.Tests",
+        "Exercise layout/partial selection, escaping, invalid templates and helper failures",
+        "Compile and run a migrated example using the public adapter and per-request models"
+      ],
+      "target": {
+        "file": "parity/razor_test.go",
+        "name": "TestRazor"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Razor.Tests/RazorViewEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/49"
+    },
+    {
+      "id": "markdown",
+      "title": "Implement the Markdown view-engine adapter",
+      "issue": 48,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.Markdown"
+      ],
+      "packages": [
+        "Nancy.ViewEngines.Markdown"
+      ],
+      "contract": [
+        "Map the shipped 2.x Markdown view behavior into a pluggable Go adapter",
+        "Cover model interpolation, layouts/partials and engine configuration according to tagged implementation",
+        "Make HTML handling and template caching explicit and request-safe"
+      ],
+      "test_scenarios": [
+        "Use rendered-output fixtures for paragraphs, links, code and model data",
+        "Cover raw HTML/escaping policy, missing templates and parse/render failures",
+        "Verify two requests cannot share model data through a cached template"
+      ],
+      "target": {
+        "file": "parity/markdown_test.go",
+        "name": "TestMarkdown"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Markdown.Tests/MarkdownViewEngineFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Markdown.Tests/MarkdownViewengineRenderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/48"
+    },
+    {
+      "id": "liquid",
+      "title": "Implement the DotLiquid view-engine adapter",
+      "issue": 47,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.DotLiquid",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.DotLiquid.Tests"
+      ],
+      "packages": [
+        "Nancy.ViewEngines.DotLiquid"
+      ],
+      "contract": [
+        "Provide Liquid-compatible model mapping, filters, tags and includes using the Nancy 2.x adapter as reference",
+        "Configure naming and member accessibility through the engine contract",
+        "Bound recursive includes/rendering and isolate per-request values"
+      ],
+      "test_scenarios": [
+        "Port representative tagged DotLiquid rendering/configuration fixtures",
+        "Cover custom filters, includes, missing variables and invalid syntax",
+        "Test untrusted templates cannot access arbitrary host state"
+      ],
+      "target": {
+        "file": "parity/liquid_test.go",
+        "name": "TestLiquid"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.DotLiquid.Tests/DotLiquidViewEngineFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.DotLiquid.Tests/Functional/PartialRenderingFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/47"
+    },
+    {
+      "id": "mustache",
+      "title": "Implement the Nustache/Mustache view-engine adapter",
+      "issue": 46,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.Nustache"
+      ],
+      "packages": [
+        "Nancy.ViewEngines.Nustache"
+      ],
+      "contract": [
+        "Support the behavior of Nancy's shipped Nustache adapter with a Mustache-compatible Go engine",
+        "Define models, sections, inverted sections, partials, escaping and loader configuration",
+        "Keep compiled templates reusable without retaining request models"
+      ],
+      "test_scenarios": [
+        "Exercise interpolation, escaping, sections and partial resolution with golden outputs",
+        "Cover missing partials, malformed sections and empty/null collections",
+        "Verify rendering in parallel does not mix models"
+      ],
+      "target": {
+        "file": "parity/mustache_test.go",
+        "name": "TestMustache"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewFactoryFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/46",
+      "upstream_test_gap": "The pinned tree ships Nustache but no Nustache test project/fixture was found. DefaultViewFactoryFixture covers engine dispatch only; rendering acceptance fixtures must be added in Go."
+    },
+    {
+      "id": "spark",
+      "title": "Provide the Go equivalent of the Spark view integration",
+      "issue": 45,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.Spark",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Spark.Tests"
+      ],
+      "packages": [
+        "Nancy.ViewEngines.Spark"
+      ],
+      "contract": [
+        "Inventory tagged Spark adapter semantics and implement their Go view-engine equivalent",
+        "Cover layout/include/model/helper behavior and configuration supported by the 2.x integration",
+        "Document template syntax migration where the original depends on .NET code execution"
+      ],
+      "test_scenarios": [
+        "Port observable rendering and configuration scenarios from the Spark package tests",
+        "Cover missing templates, invalid layouts and model errors",
+        "Run a complete sample through the public view pipeline and verify output escaping"
+      ],
+      "target": {
+        "file": "parity/spark_test.go",
+        "name": "TestSpark"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Spark.Tests/SparkViewEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/45"
+    },
+    {
+      "id": "precompiled",
+      "title": "Support precompiled templates and embedded view deployment",
+      "issue": 44,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.ViewEngines.Razor.BuildProviders",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Embedded",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines/ResourceViewLocationProvider.cs"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Embedded",
+        "Nancy.ViewEngines.Razor.BuildProviders"
+      ],
+      "contract": [
+        "Provide a Go build-time template path equivalent to the Razor.BuildProviders deployment role",
+        "Package templates and view metadata so applications run without source template files",
+        "Preserve diagnostics, engine registration and configurable root/provider behavior"
+      ],
+      "test_scenarios": [
+        "Build an example from a clean checkout and run it without its template source directory",
+        "Assert build-time syntax errors are actionable",
+        "Compare precompiled and runtime-rendered outputs and ensure source paths/secrets are not exposed"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/44. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/precompiled_test.go",
+        "name": "TestPrecompiled"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.ViewEngines.Razor.Tests/RazorViewEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/44",
+      "upstream_test_gap": "RazorViewEngineFixture provides engine context, not proof of Go precompiled deployment equivalence."
+    },
+    {
+      "id": "rootpath",
+      "title": "Implement root-path providers and safe filesystem resolution",
+      "issue": 43,
+      "owner": "assets",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/IRootPathProvider.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/DefaultRootPathProvider.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide configurable absolute application roots and host-specific default providers",
+        "Resolve view/static/upload resources consistently without depending on process working directory",
+        "Define symlink, path separator, canonicalization and traversal boundaries"
+      ],
+      "test_scenarios": [
+        "Run from a different working directory and verify resource lookup",
+        "Cover missing/relative roots, Unicode paths and platform separators",
+        "Test dot segments, encoded traversal and symlink escape attempts"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/43. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/rootpath_test.go",
+        "name": "TestRootpath"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/GenericFileResponseFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/FileSystemViewLocationProviderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/43"
+    },
+    {
+      "id": "static",
+      "title": "Implement static-content conventions and secure mappings",
+      "issue": 42,
+      "owner": "assets",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/StaticContent.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/DefaultStaticContentProvider.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/MimeTypes.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide default Content directory behavior, directory/file mappings and allowed-extension filters",
+        "Match the 2.x static-provider lifecycle and custom convention selection",
+        "Infer MIME types, return safe file responses and prevent exposure outside configured roots"
+      ],
+      "test_scenarios": [
+        "Serve default, remapped, extensionless and nested resources with exact metadata",
+        "Verify startup rejects unsafe application-root mappings and traversal/symlink escape is blocked",
+        "Cover missing files, denied extensions, conditional requests and hook ordering"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/42. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/static_test.go",
+        "name": "TestStatic"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Conventions/DefaultStaticContentsConventionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/StaticContentConventionBuilderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/42"
+    },
+    {
+      "id": "embedded",
+      "title": "Implement embedded resources and configurable favicon behavior",
+      "issue": 41,
+      "owner": "assets",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Embedded",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Responses/EmbeddedFileResponse.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Embedded.Tests"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Embedded"
+      ],
+      "contract": [
+        "Support application-packaged static resources and view resources equivalent to Nancy.Embedded",
+        "Provide explicit/custom/discovered favicon behavior with disable and route pass-through options",
+        "Define deterministic resource naming and conflict resolution"
+      ],
+      "test_scenarios": [
+        "Serve embedded binary and text resources without filesystem copies",
+        "Exercise custom, disabled, missing and conflicting favicons",
+        "Verify disabled favicon handling reaches normal routing and packaged views render correctly"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/41. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/embedded_test.go",
+        "name": "TestEmbedded"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Embedded.Tests/Unit/EmbeddedStaticContentConventionBuilderFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Responses/EmbeddedFileResponseFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/41"
+    },
+    {
+      "id": "culture",
+      "title": "Implement culture selection and globalization conventions",
+      "issue": 40,
+      "owner": "assets",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Culture",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Conventions/DefaultCultureConventions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/GlobalizationConfiguration.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Port the culture-selection inputs and precedence present in Nancy 2.x",
+        "Expose request culture and formatting settings through typed context",
+        "Allow custom culture conventions and defaults without mutable process-global locale"
+      ],
+      "test_scenarios": [
+        "Exercise each tagged convention input, precedence and fallback",
+        "Cover malformed/unsupported cultures and language quality values",
+        "Run parallel requests with distinct cultures and assert isolated formatting"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/40. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/culture_test.go",
+        "name": "TestCulture"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Conventions/DefaultCultureConventionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Culture/BuiltInCultureConventionFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/40"
+    },
+    {
+      "id": "localization",
+      "title": "Implement localized resources and culture-aware view resolution",
+      "issue": 39,
+      "owner": "assets",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Localization",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Conventions/DefaultViewLocationConventions.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide localized text/resource provider contracts and culture/parent/default fallback",
+        "Resolve localized view names using the 2.x culture conventions",
+        "Support custom providers and Go resource formats as the counterpart of .resx files"
+      ],
+      "test_scenarios": [
+        "Test exact-culture, parent-culture, default and missing-resource results",
+        "Verify localized view selection and custom database/in-memory provider behavior",
+        "Assert formatting placeholders, escaped text and concurrent cultures remain correct"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/39. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/localization_test.go",
+        "name": "TestLocalization"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Localization/ResourceBasedTextResourceFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewResolverFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/39"
+    },
+    {
+      "id": "identity",
+      "title": "Implement claims-based principals and module/route authorization",
+      "issue": 38,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/ModuleSecurity.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/ClaimsPrincipalExtensions.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Model Nancy 2.x ClaimsPrincipal-style users rather than the removed IUserIdentity contract",
+        "Provide authenticated, all-claims and any-claim checks using predicates and scope them to modules or routes",
+        "Expose user/domain extensions without string-cast or global-state requirements"
+      ],
+      "test_scenarios": [
+        "Test anonymous, unauthenticated, authenticated and multi-identity principals",
+        "Cover all/any claim predicates, denial behavior and module/route scoping",
+        "Verify denied requests cannot execute route side effects"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/38. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/identity_test.go",
+        "name": "TestIdentity"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ClaimsPrincipalExtensionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ModuleSecurityFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/PerRouteAuthFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/38"
+    },
+    {
+      "id": "cookies",
+      "title": "Implement request cookies and response cookie helpers",
+      "issue": 37,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Cookies",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ResponseExtensions.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyCookieFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Parse request cookies and emit independent Set-Cookie values with correct attributes",
+        "Provide expiration, deletion, domain/path, Secure and HttpOnly behavior and document modern browser attributes",
+        "Define malformed/duplicate cookie handling without weakening raw header validation"
+      ],
+      "test_scenarios": [
+        "Cover encoding, empty/duplicate values and multiple Set-Cookie headers",
+        "Test expiry, deletion, path/domain and secure attribute serialization",
+        "Reject control-character injection and verify cookies through the in-memory client"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/37. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/cookies_test.go",
+        "name": "TestCookies"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyCookieFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/CookieFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/37"
+    },
+    {
+      "id": "crypto",
+      "title": "Implement cryptography-provider and key-management contracts",
+      "issue": 36,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Cryptography",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Encryption.MachineKey",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Cryptography",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Encryption.MachineKey.Tests"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Encryption.MachineKey"
+      ],
+      "contract": [
+        "Provide replaceable encryption, authentication-code and key-generation contracts with maintained Go implementations",
+        "Use tagged 2.x AesEncryptionProvider and HMAC tests as the behavioral reference; define randomness, key lifetimes and constant-time verification",
+        "Map the MachineKey provider's host-managed-key role to a Go key-provider adapter; document wire-format boundaries and never silently treat base64 as encryption"
+      ],
+      "test_scenarios": [
+        "Use fixed test vectors and tamper/wrong-key/truncated-input cases",
+        "Test key generation, persistence/restart behavior, provider overrides and rotation boundaries",
+        "Verify failures are indistinguishable at the public authentication boundary and secrets never enter diagnostics"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/36. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/crypto_test.go",
+        "name": "TestCrypto"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Encryption.MachineKey.Tests/MachineKeyHmacProviderFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Cryptography/AesEncryptionProviderFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Cryptography/DefaultHmacProviderFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/36"
+    },
+    {
+      "id": "sessions",
+      "title": "Implement cookie-backed sessions and session providers",
+      "issue": 35,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Session",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Sessions"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide per-request session access, mutation/removal, serialization and cookie persistence",
+        "Implement encrypted/authenticated cookie sessions with configurable name/domain/path and null/disabled provider behavior",
+        "Bound payload size and define invalid-cookie recovery and multi-instance key requirements"
+      ],
+      "test_scenarios": [
+        "Test persistence, updates, deletion, untouched sessions and disabled sessions",
+        "Cover corrupted/oversized cookies, key mismatch and serializer errors",
+        "Verify simultaneous independent clients cannot share session state"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/35. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/sessions_test.go",
+        "name": "TestSessions"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Sessions/CookieBasedSessionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Sessions/SessionFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/35"
+    },
+    {
+      "id": "csrf",
+      "title": "Implement anti-forgery tokens and view integration",
+      "issue": 34,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/Csrf.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/DefaultCsrfTokenValidator.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide token issue/render/validate hooks matching the retained 2.x CSRF feature",
+        "Bind validation to the request/session context and configure safe-method exemptions and expiration policy",
+        "Connect SSVE and other engine helpers without leaking per-request tokens into compiled caches"
+      ],
+      "test_scenarios": [
+        "Cover valid, missing, tampered, mismatched and expired tokens",
+        "Test safe and unsafe methods, form/header submission and custom validator overrides",
+        "Render pages for two clients and ensure tokens are isolated and cross-client submissions are rejected"
+      ],
+      "adaptations": [
+        "Use existing Go template engines for capability equivalents; engine selection and syntax migration remain pending. Exact legacy SSVE compatibility is owned by Go #81 (https://github.com/kunjee17/nancygx/issues/81)."
+      ],
+      "target": {
+        "file": "parity/csrf_test.go",
+        "name": "TestCsrf"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/CsrfFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/DefaultCsrfTokenValidatorFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/34"
+    },
+    {
+      "id": "basic",
+      "title": "Implement Basic authentication middleware",
+      "issue": 33,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Authentication.Basic",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Basic.Tests"
+      ],
+      "packages": [
+        "Nancy.Authentication.Basic"
+      ],
+      "contract": [
+        "Support configured credential validation and principal construction at application/module scope",
+        "Implement realm challenges and the prompt policy supported by Nancy 2.x",
+        "Keep credential validation pluggable and avoid retaining or tracing passwords"
+      ],
+      "test_scenarios": [
+        "Port valid/invalid/missing/malformed credential cases from the 2.x Basic package tests",
+        "Cover realm escaping and always/never/non-Ajax challenge policies",
+        "Verify credentials and Authorization headers are redacted from traces/errors"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/33. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/basic_test.go",
+        "name": "TestBasic"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Basic.Tests/BasicAuthenticationConfigurationFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Basic.Tests/BasicAuthenticationFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/33"
+    },
+    {
+      "id": "stateless",
+      "title": "Implement stateless request authentication hooks",
+      "issue": 32,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Authentication.Stateless"
+      ],
+      "packages": [
+        "Nancy.Authentication.Stateless"
+      ],
+      "contract": [
+        "Allow an async request/context callback to resolve a principal without framework-managed login state",
+        "Support application-wide and per-module configuration and interaction with other authenticators",
+        "Document a bearer-token integration example using middleware, without reviving the removed Nancy.Authentication.Token package"
+      ],
+      "test_scenarios": [
+        "Cover resolved, anonymous, invalid and failing callbacks",
+        "Test module isolation, asynchronous cancellation and authenticator precedence",
+        "Verify a representative bearer-token middleware integration and secret redaction"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/32. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/stateless_test.go",
+        "name": "TestStateless"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ClaimsPrincipalExtensionsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ModuleSecurityFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/32",
+      "upstream_test_gap": "The pinned release ships Stateless source but no dedicated Stateless test project/fixture was found. Principal and module-security fixtures cover adjacent contracts, not callback authentication parity."
+    },
+    {
+      "id": "forms",
+      "title": "Implement Forms authentication and login/logout helpers",
+      "issue": 31,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Authentication.Forms",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Forms.Tests"
+      ],
+      "packages": [
+        "Nancy.Authentication.Forms"
+      ],
+      "contract": [
+        "Support principal lookup from protected auth cookies, redirects, expiry and application/module scope",
+        "Provide login/logout helpers with redirect and nonredirect behavior including Ajax detection",
+        "Validate return targets, configure key management and keep API-only modules from unintended login redirects"
+      ],
+      "test_scenarios": [
+        "Port representative forms-package login/logout, cookie validation and redirect cases",
+        "Test remember-me/expiry, Ajax behavior, invalid cookies and user lookup failures",
+        "Reject open redirects and CSRF-invalid login/logout requests; exercise hybrid API/UI module configuration"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/31. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/forms_test.go",
+        "name": "TestForms"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Forms.Tests/FormsAuthenticationConfigurationFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Authentication.Forms.Tests/FormsAuthenticationFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/31"
+    },
+    {
+      "id": "httpsguard",
+      "title": "Implement HTTPS requirements and secure redirect generation",
+      "issue": 30,
+      "owner": "security",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/ModuleSecurity.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ModuleSecurityFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide application/module/route HTTPS guards with reject or redirect behavior and configurable secure port",
+        "Construct redirects from validated host/base-path information",
+        "Define how verified transport metadata participates and keep proxy trust enforcement in the host adapter"
+      ],
+      "test_scenarios": [
+        "Exercise direct HTTP/HTTPS, alternate ports and subpath hosting",
+        "Cover invalid host values, already-secure requests and redirect loops",
+        "Verify authorization and HTTPS guards preserve their documented ordering"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/30. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/httpsguard_test.go",
+        "name": "TestHttpsguard"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/ModuleSecurityFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/30"
+    },
+    {
+      "id": "server",
+      "title": "Implement reusable self-host startup and graceful shutdown",
+      "issue": 29,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Self",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests"
+      ],
+      "packages": [
+        "Nancy.Hosting.Self"
+      ],
+      "contract": [
+        "Replace the fixed example accept loop with configurable bind/start/stop APIs around the application service",
+        "Configure connection limits, shutdown draining and host-level error callbacks",
+        "Keep library embedding and CLI examples separate and avoid process-global shutdown state"
+      ],
+      "test_scenarios": [
+        "Run real HTTP requests against an ephemeral listener and verify startup/bind errors",
+        "Test graceful completion of in-flight requests, cancelled accepts and repeat start/stop",
+        "Assert connection limits and host-error callbacks without arbitrary sleeps"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/29. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/server_test.go",
+        "name": "TestServer"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests/NancySelfHostFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/29"
+    },
+    {
+      "id": "hostcontract",
+      "title": "Define host adapters and request/response translation conformance",
+      "issue": 28,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Aspnet",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Self",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Aspnet.Tests"
+      ],
+      "packages": [
+        "Nancy.Hosting.Aspnet",
+        "Nancy.Hosting.Self"
+      ],
+      "contract": [
+        "Specify decoded URL versus raw query, request scheme/base path, client metadata and request body ownership",
+        "Translate status, headers, cookies, length and streaming responses consistently",
+        "Provide an embedding/adapter example and map the retained Aspnet host's responsibilities onto the Go adapter contract"
+      ],
+      "test_scenarios": [
+        "Run one conformance suite against in-memory and actual Hyper-hosted applications",
+        "Cover chunked requests, HEAD, multiple cookies, nonseekable bodies and disconnects",
+        "Verify URL decoding and subpath behavior match the agreed 2.x host contract"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/28. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/hostcontract_test.go",
+        "name": "TestHostcontract"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Aspnet.Tests/NancyHandlerFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests/NancySelfHostFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/28"
+    },
+    {
+      "id": "owin",
+      "title": "Implement middleware environment and conditional pass-through",
+      "issue": 27,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Owin",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Owin",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Owin.Tests"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Owin"
+      ],
+      "contract": [
+        "Provide typed host extensions as the counterpart of OWIN environment access",
+        "Implement configurable terminal/pass-through behavior that can return control to an outer net/http service",
+        "Discard the tentative response correctly and preserve request/body ownership when falling through"
+      ],
+      "test_scenarios": [
+        "Port representative Nancy.Owin pass-through and environment tests",
+        "Cover matched routes, static content, selected status codes and custom predicates",
+        "Verify fallback receives usable request data and no discarded response headers/body escape"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/27. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/owin_test.go",
+        "name": "TestOwin"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Owin.Tests/AppBuilderExtensionsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/27"
+    },
+    {
+      "id": "tls",
+      "title": "Implement TLS hosting and client-certificate metadata",
+      "issue": 26,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Self",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Aspnet"
+      ],
+      "packages": [
+        "Nancy.Hosting.Aspnet",
+        "Nancy.Hosting.Self"
+      ],
+      "contract": [
+        "Provide a maintained TLS adapter and propagate validated client-certificate metadata through request context",
+        "Support optional/required client certificates and application validation hooks with clear trust boundaries",
+        "Document configuration and resource reload behavior without embedding .NET certificate-store assumptions"
+      ],
+      "test_scenarios": [
+        "Run local certificate fixtures for trusted, untrusted, absent and expired client credentials",
+        "Verify application context receives certificates only through the host contract",
+        "Cover handshake failure, configuration errors and shutdown of active TLS connections"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/26. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/tls_test.go",
+        "name": "TestTls"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Aspnet.Tests/NancyHandlerFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests/NancySelfHostFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/26",
+      "upstream_test_gap": "Host fixtures establish translation/startup behavior, not full Go TLS/client-certificate/reload coverage. Go security tests remain required."
+    },
+    {
+      "id": "proxy",
+      "title": "Implement trusted-proxy scheme, host and client-address handling",
+      "issue": 25,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Security/SSLProxy.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/SSLProxyFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Support Forwarded and relevant X-Forwarded headers for the Nancy 2.x proxy use case",
+        "Configure trusted proxy peers and precedence; retain direct peer metadata",
+        "Ensure generated URLs, secure cookies and HTTPS guards use the verified external request context"
+      ],
+      "test_scenarios": [
+        "Test trusted/untrusted peers, multiple proxy hops and conflicting headers",
+        "Cover malformed addresses, quoted Forwarded values and header spoofing",
+        "Verify secure redirects/cookies and base URLs behind a TLS-terminating proxy"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/25. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/proxy_test.go",
+        "name": "TestProxy"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/SSLProxyFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/25"
+    },
+    {
+      "id": "websocket",
+      "title": "Expose protocol-upgrade hooks and a WebSocket example",
+      "issue": 24,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Owin",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Owin"
+      ],
+      "packages": [
+        "Nancy",
+        "Nancy.Owin"
+      ],
+      "contract": [
+        "Provide controlled access to host upgrades as the Go equivalent of Nancy's OWIN WebSocket integration",
+        "Keep protocol-specific message handling in an adapter while preserving routing and authorization",
+        "Define upgrade ownership, cancellation and shutdown behavior"
+      ],
+      "test_scenarios": [
+        "Exercise a complete local WebSocket handshake and echo exchange",
+        "Test unsupported/malformed upgrades, unauthorized requests and client disconnects",
+        "Verify graceful shutdown releases upgraded connections and does not emit a second HTTP response"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/24. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/websocket_test.go",
+        "name": "TestWebsocket"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Owin.Tests/AppBuilderExtensionsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/24",
+      "upstream_test_gap": "OWIN adapter fixture is adjacent host evidence; full protocol-upgrade/frame/cancellation coverage remains a Go acceptance gap."
+    },
+    {
+      "id": "deployment",
+      "title": "Document and smoke-test embedded and reverse-proxy deployment",
+      "issue": 23,
+      "owner": "hosting",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Aspnet",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Hosting.Self",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Owin"
+      ],
+      "packages": [
+        "Nancy.Hosting.Aspnet",
+        "Nancy.Hosting.Self",
+        "Nancy.Owin"
+      ],
+      "contract": [
+        "Provide tested console/library embedding, reverse-proxy and service/container recipes for the Go host",
+        "Cover application subpaths, static assets, configuration, shutdown and multi-instance keys",
+        "Explain how applications using retained 2.x Self/Aspnet/OWIN hosts migrate to the Go host; do not require CLR binary compatibility"
+      ],
+      "test_scenarios": [
+        "Run documented build/start/request/stop commands in an automated smoke harness",
+        "Test deployment from a directory without source files and through a subpath proxy",
+        "Verify missing configuration produces clear startup failure and production examples do not expose diagnostics"
+      ],
+      "adaptations": [
+        "Go adaptation is pending under https://github.com/kunjee17/nancygx/issues/23. The Nancy contracts above are acceptance goals; no sibling implementation or deployment result is Go evidence."
+      ],
+      "target": {
+        "file": "parity/deployment_test.go",
+        "name": "TestDeployment"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Aspnet.Tests/NancyHandlerFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests/NancySelfHostFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/23",
+      "upstream_test_gap": "Host fixtures establish embedding context only; container/TLS proxy/systemd validation is pending in Go."
+    },
+    {
+      "id": "tracing",
+      "title": "Implement request tracing and route-based instrumentation",
+      "issue": 22,
+      "owner": "diagnostics",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Diagnostics",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/TraceConfiguration.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Expose lazy trace hooks, request correlation and bounded request/response trace storage",
+        "Capture lifecycle timings and normalized route names for external tracing integrations",
+        "Redact credentials/cookies/payload secrets and keep tracing optional with bounded overhead"
+      ],
+      "test_scenarios": [
+        "Assert event ordering, route labels and errors across success and failure paths",
+        "Verify disabled tracing avoids evaluating expensive trace closures",
+        "Stress bounded storage and confirm sensitive request/response fields are redacted"
+      ],
+      "target": {
+        "file": "parity/tracing_test.go",
+        "name": "TestTracing"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/DefaultRequestTraceFactoryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/DiagnosticsHookFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/22"
+    },
+    {
+      "id": "dashboard",
+      "title": "Implement secured diagnostics information and configuration views",
+      "issue": 21,
+      "owner": "diagnostics",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Diagnostics",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Diagnostics/Modules"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Provide the retained diagnostics dashboard capabilities for environment/component information, configuration and request traces",
+        "Support configurable path, authentication/session expiry and complete disable/removal",
+        "Specify which runtime settings may change safely and which remain startup-only"
+      ],
+      "test_scenarios": [
+        "Test disabled, unconfigured, unauthenticated, authenticated and expired-session access",
+        "Verify secrets are redacted and configuration mutations are authorized and validated",
+        "Exercise path conflicts, bounded traces and configuration reset across restarts"
+      ],
+      "target": {
+        "file": "parity/dashboard_test.go",
+        "name": "TestDashboard"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/DiagnosticsHookFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/InteractiveDiagnosticsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/21"
+    },
+    {
+      "id": "interactive",
+      "title": "Implement extensible interactive diagnostics providers",
+      "issue": 20,
+      "owner": "diagnostics",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Diagnostics/IDiagnosticsProvider.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Diagnostics/InteractiveDiagnostics.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Register typed diagnostic commands with descriptions, arguments and optional render templates",
+        "Invoke only registered commands through the secured diagnostics boundary",
+        "Support custom providers without enabling arbitrary language/runtime evaluation"
+      ],
+      "test_scenarios": [
+        "Test discovery, argument binding, custom templates and provider errors",
+        "Reject unknown or unauthorized commands and invalid arguments",
+        "Assert provider invocation is isolated from concurrent requests and secrets remain hidden"
+      ],
+      "target": {
+        "file": "parity/interactive_test.go",
+        "name": "TestInteractive"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/CustomInteractiveDiagnosticsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Diagnostics/InteractiveDiagnosticsFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/20"
+    },
+    {
+      "id": "richbrowser",
+      "title": "Extend the test client with sessions, redirects, HTML and view assertions",
+      "issue": 19,
+      "owner": "testing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Testing",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests"
+      ],
+      "packages": [
+        "Nancy.Testing"
+      ],
+      "contract": [
+        "Provide cookie jars, configurable redirect following and multi-request browser flows",
+        "Expose test-only model/view/module metadata and HTML selector assertions through supported hooks",
+        "Add reusable dependency/host configuration overrides and localization/authentication fixtures"
+      ],
+      "test_scenarios": [
+        "Test cookie scope, redirect loops/limits and secure-cookie handling",
+        "Assert model, view name, module name/path and rendered HTML selectors",
+        "Verify instrumentation does not alter production behavior or retain models after tests"
+      ],
+      "target": {
+        "file": "parity/richbrowser_test.go",
+        "name": "TestRichbrowser"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Testing.Tests/BrowserResponseBodyWrapperFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/19"
+    },
+    {
+      "id": "robustness",
+      "title": "Add conformance, property and fuzz regression suites",
+      "issue": 18,
+      "owner": "testing",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Hosting.Self.Tests",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Owin.Tests"
+      ],
+      "packages": [],
+      "contract": [
+        "Translate the pinned Nancy 2.x behavioral fixtures into a maintained Go conformance corpus",
+        "Add property/fuzz targets for parsers, paths, media negotiation, multipart and security token boundaries",
+        "Cover concurrency, cancellation and memory/resource bounds across the complete application"
+      ],
+      "test_scenarios": [
+        "Keep deterministic regression seeds for every found defect",
+        "Run bounded conformance/property suites in CI and document longer fuzz runs",
+        "Require failures to identify source fixture, expected behavior and the affected parity row"
+      ],
+      "target": {
+        "file": "parity/robustness_test.go",
+        "name": "TestRobustness"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartBoundaryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/DefaultRouteResolverFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Security/DefaultCsrfTokenValidatorFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/18"
+    },
+    {
+      "id": "examples",
+      "title": "Publish tested Nancy 2.x migration examples and extension guides",
+      "issue": 17,
+      "owner": "documentation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/samples"
+      ],
+      "packages": [],
+      "contract": [
+        "Provide piece-by-piece examples for routing, API binding, negotiated responses, views, authentication, localization and hosting",
+        "Explain Go registration/ownership and equivalent Nancy 2.x concepts, including retained 1.x features and 2.x configuration/principal changes",
+        "Document custom resolver, binder, serializer, view, validator, diagnostics and host adapters; demonstrate external asset tooling without porting obsolete .NET bundlers"
+      ],
+      "test_scenarios": [
+        "Compile and test every example and runnable documentation snippet in CI",
+        "Exercise one end-to-end API, forms-authenticated UI and external-extension application",
+        "Verify migration examples reference implemented APIs and accurately state remaining gaps"
+      ],
+      "target": {
+        "file": "parity/examples_test.go",
+        "name": "TestExamples"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/BasicRouteInvocationsFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests.Functional/Tests/PerRouteAuthFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/17"
+    },
+    {
+      "id": "release",
+      "title": "Audit Nancy 2.x parity and prepare the first complete release",
+      "issue": 16,
+      "owner": "documentation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test"
+      ],
+      "packages": [],
+      "contract": [
+        "Audit every 2.0.0 core and shipped-package feature against its implementing issue, public API, example and tests",
+        "Resolve open behavior gaps; document Go adaptations and obtain explicit decisions for any unsupported capability rather than silently dropping it",
+        "Define release/version/minimum Go version/build configuration policy, package boundaries, licensing/attribution and reproducible release checks"
+      ],
+      "test_scenarios": [
+        "Require each parity row to point to passing tests, including failure/boundary cases",
+        "Run stable formatting, vet, full tests, documentation/examples and coverage-backed CRAP with no weakened threshold or hidden production exclusions",
+        "Verify a clean downstream application builds and runs against the release artifacts"
+      ],
+      "target": {
+        "file": "parity/release_test.go",
+        "name": "TestRelease"
+      },
+      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/16",
+      "upstream_test_gap": "Go release completeness has no single upstream fixture; NancyEngineFixture is representative only."
+    },
+    {
+      "id": "syntax",
+      "title": "Validate Nancy builder and optional DSL prototype",
+      "issue": 15,
+      "owner": "foundation",
+      "status": "partial",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Ordinary Go constructors and module registration form the baseline API. Optional generated wrappers share that runtime; evaluate their ergonomics without requiring a custom DSL."
+      ],
+      "test_scenarios": [
+        "Compare manual registration and generated wrappers against the same HTTP behavior",
+        "Verify deterministic generation and invalid declaration diagnostics"
+      ],
+      "target": {
+        "file": "internal/nancygen/generate_test.go",
+        "name": "TestGeneratedWrappersCompileAndExecuteSupportedSignatures"
+      },
+      "notes": "Executable baseline subset only; full linked issue acceptance criteria remain pending.",
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyModuleFixture.cs"
+      ],
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/15"
+    },
+    {
+      "id": "ergonomics",
+      "title": "Reduce verbose typed capture access and metadata declarations",
+      "issue": 83,
+      "owner": "foundation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs"
+      ],
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/DynamicDictionaryFixture.cs",
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Routing/RouteDescriptionFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Reduce verbose typed capture access and metadata declarations"
+      ],
+      "test_scenarios": [
+        "Verify success, invalid input and boundary behavior described in the linked Go issue."
+      ],
+      "target": {
+        "file": "parity/ergonomics_test.go",
+        "name": "TestErgonomics"
+      },
+      "notes": "Go-only research/adapter ownership; no production implementation claimed.",
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/83"
+    },
+    {
+      "id": "workflow",
+      "title": "Add serial Go task recipes and Go test/race CI checks",
+      "issue": 82,
+      "owner": "foundation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs"
+      ],
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/NancyEngineFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Add serial Go task recipes and Go test/race CI checks"
+      ],
+      "test_scenarios": [
+        "Verify success, invalid input and boundary behavior described in the linked Go issue."
+      ],
+      "target": {
+        "file": "parity/workflow_test.go",
+        "name": "TestWorkflow"
+      },
+      "notes": "Go-only research/adapter ownership; no production implementation claimed.",
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/82",
+      "upstream_test_gap": "Go workflow automation has no Nancy behavior fixture; NancyEngineFixture is application context only."
+    },
+    {
+      "id": "legacyssve",
+      "title": "Consider optional legacy SSVE syntax compatibility",
+      "issue": 81,
+      "owner": "views",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ViewEngines/SuperSimpleViewEngine/SuperSimpleViewEngine.cs"
+      ],
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/SuperSimpleViewEngineTests.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Consider optional legacy SSVE syntax compatibility"
+      ],
+      "test_scenarios": [
+        "Verify success, invalid input and boundary behavior described in the linked Go issue."
+      ],
+      "target": {
+        "file": "parity/legacyssve_test.go",
+        "name": "TestLegacyssve"
+      },
+      "notes": "Go-only research/adapter ownership; no production implementation claimed.",
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/81"
+    },
+    {
+      "id": "tera-role",
+      "title": "Add an optional Tera view-engine integration",
+      "issue": 14,
+      "owner": "foundation",
+      "status": "planned",
+      "sources": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/NancyModule.cs"
+      ],
+      "tests": [
+        "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ViewEngines/DefaultViewFactoryFixture.cs"
+      ],
+      "packages": [
+        "Nancy"
+      ],
+      "contract": [
+        "Assess the historical Tera view-engine role using maintained Go engine candidates; selection and adapter behavior remain pending under Go #14."
+      ],
+      "test_scenarios": [
+        "Verify success, invalid input and boundary behavior described in the linked Go issue."
+      ],
+      "target": {
+        "file": "parity/tera-role_test.go",
+        "name": "TestTeraRole"
+      },
+      "notes": "Go-only research/adapter ownership; no production implementation claimed.",
+      "issue_url": "https://github.com/kunjee17/nancygx/issues/14",
+      "upstream_test_gap": "DefaultViewFactoryFixture specifies the generic engine contract; Tera is a historical issue role, with Go engine selection pending."
+    }
+  ],
+  "expected_projects": [
+    "src/Nancy",
+    "src/Nancy.Authentication.Basic",
+    "src/Nancy.Authentication.Forms",
+    "src/Nancy.Authentication.Stateless",
+    "src/Nancy.Embedded",
+    "src/Nancy.Encryption.MachineKey",
+    "src/Nancy.Hosting.Aspnet",
+    "src/Nancy.Hosting.Self",
+    "src/Nancy.Metadata.Modules",
+    "src/Nancy.Owin",
+    "src/Nancy.Testing",
+    "src/Nancy.Validation.DataAnnotations",
+    "src/Nancy.Validation.FluentValidation",
+    "src/Nancy.ViewEngines.DotLiquid",
+    "src/Nancy.ViewEngines.Markdown",
+    "src/Nancy.ViewEngines.Nustache",
+    "src/Nancy.ViewEngines.Razor",
+    "src/Nancy.ViewEngines.Razor.BuildProviders",
+    "src/Nancy.ViewEngines.Spark",
+    "test/Nancy.Authentication.Basic.Tests",
+    "test/Nancy.Authentication.Forms.Tests",
+    "test/Nancy.Embedded.Tests",
+    "test/Nancy.Encryption.MachineKey.Tests",
+    "test/Nancy.Hosting.Aspnet.Tests",
+    "test/Nancy.Hosting.Self.Tests",
+    "test/Nancy.Metadata.Modules.Tests",
+    "test/Nancy.Owin.Tests",
+    "test/Nancy.Testing.Tests",
+    "test/Nancy.Tests",
+    "test/Nancy.Tests.Functional",
+    "test/Nancy.Validation.DataAnnotations.Tests",
+    "test/Nancy.Validation.FluentValidation.Tests",
+    "test/Nancy.ViewEngines.DotLiquid.Tests",
+    "test/Nancy.ViewEngines.Markdown.Tests",
+    "test/Nancy.ViewEngines.Razor.Tests",
+    "test/Nancy.ViewEngines.Razor.Tests.Models",
+    "test/Nancy.ViewEngines.Spark.Tests"
+  ]
+}

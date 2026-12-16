@@ -28,15 +28,9 @@ jobs:
         with:
           go-version: ${{ matrix.go }}
           cache: false
-      - name: Formatting and generated output
-        run: |
-          test -z "$(gofmt -l .)"
-          go run ./cmd/nancygen -dir examples/generated -check
-      - name: Build, vet and test
-        run: |
-          go build ./...
-          go vet ./...
-          go test ./...
+          check-latest: true
+      - name: Serial complete verification
+        run: sh scripts/quality/check.sh
 
   race:
     name: Race and fuzz
@@ -49,6 +43,7 @@ jobs:
         with:
           go-version: '1.27.x'
           cache: false
+          check-latest: true
       - name: Race detector and statement coverage
         run: go test -race -cover ./...
       - name: Capture round-trip fuzz smoke test
