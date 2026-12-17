@@ -1132,7 +1132,7 @@
       "title": "Bind route, query and URL-encoded form values to typed models",
       "issue": 68,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpMultipart.cs"
@@ -1151,10 +1151,10 @@
         "Test invalid UTF-8/encoding, numeric overflow and per-field conversion failures"
       ],
       "target": {
-        "file": "parity/queryform_test.go",
-        "name": "TestQueryform"
+        "file": "binding_test.go",
+        "name": "TestBindingSourcePrecedence"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented route/query/URL-encoded form typed binding. See docs/binding.md and binding_test.go/binding_public_test.go for precedence, presence, checked conversion, sparse Nancy index styles, caps, cancellation and request isolation. Empty strings update Go strings; repeated lists preserve order rather than implicit comma splitting. JSON/XML/multipart and custom extension implementations now share the common guarded policy; see docs/milestone-04.md for all eight issue contracts.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBinderFixture.cs"
       ],
@@ -1165,7 +1165,7 @@
       "title": "Implement JSON body deserialization and limits",
       "issue": 67,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBodyDeserializers",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Json"
@@ -1184,10 +1184,10 @@
         "Check body consumption and error mapping through a complete application request"
       ],
       "target": {
-        "file": "parity/jsonbind_test.go",
-        "name": "TestJsonbind"
+        "file": "binding_public_test.go",
+        "name": "TestBindingStructuredPublicNative"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented bounded JSON media/charset, nested collections, primitives/custom conversion, one-pass body cache and safe errors; binding_body_test.go and docs/binding.md document presence/caps/cancellation and Go adaptations.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBodyDeserializers/JsonBodyDeserializerFixture.cs"
       ],
@@ -1198,7 +1198,7 @@
       "title": "Implement XML body deserialization and limits",
       "issue": 66,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Xml",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBodyDeserializers"
@@ -1217,10 +1217,10 @@
         "Test external entities and expansion payloads cannot read files or perform network access"
       ],
       "target": {
-        "file": "parity/xmlbind_test.go",
-        "name": "TestXmlbind"
+        "file": "binding_body_test.go",
+        "name": "TestBindingXMLSafety"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented bounded typed XML/+xml mapping, attributes/namespaces/collections/custom decoding and entity rejection; see binding_body_test.go, binding_extensions_xml_collections_test.go and docs/binding.md. Ancestor raw/token storage remains bounded O(body*depth), explicitly reviewed in docs/milestone-04.md.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBodyDeserializers/XmlBodyDeserializerfixture.cs"
       ],
@@ -1231,7 +1231,7 @@
       "title": "Implement multipart forms and uploaded-file streams",
       "issue": 65,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpFile.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/HttpMultipart.cs",
@@ -1251,10 +1251,10 @@
         "Assert cancellation cleans temporary resources and filenames cannot escape upload directories"
       ],
       "target": {
-        "file": "parity/multipart_test.go",
-        "name": "TestMultipart"
+        "file": "upload_public_test.go",
+        "name": "TestUploadsNativeRequestLifetime"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented bounded streaming multipart text/files with private spool paths, typed metadata, nonseekable/chunked input, aggregate/per-file/part limits, native host ownership and request cleanup. See upload*_test.go, docs/uploads.md and docs/milestone-04.md for malformed metadata/boundary, cancellation/Abort, repeated/binary and retention evidence.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartBoundaryFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/HttpMultipartBufferFixture.cs",
@@ -1267,7 +1267,7 @@
       "title": "Implement BindTo, binding policies and overposting protection",
       "issue": 64,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/BindingConfig.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultBinder.cs"
@@ -1286,10 +1286,10 @@
         "Cover partial errors, nested exclusions and collections without silent data loss"
       ],
       "target": {
-        "file": "parity/bindpolicy_test.go",
-        "name": "TestBindpolicy"
+        "file": "binding_test.go",
+        "name": "TestBindIntoPolicies"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Common transactional BindInto guards cover route/query/forms, JSON/XML, multipart and custom typed model/body/converter results. See binding_test.go, binding_body_test.go, upload_test.go and binding_extensions_test.go for strict old-alias ownership, recursive NoOverwrite, physical-body BodyOnly, IgnoreErrors boundaries, permanent bind:- and canonical nested shape guards. This is guarded field binding, not implicit business deletion.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultBinderFixture.cs"
       ],
@@ -1300,7 +1300,7 @@
       "title": "Expose custom binders, field-name converters and deserializers",
       "issue": 63,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/ModelBinding/DefaultFieldNameConverter.cs"
@@ -1319,10 +1319,10 @@
         "Assert built-in behavior remains unchanged when an unrelated extension is registered"
       ],
       "target": {
-        "file": "parity/custombind_test.go",
-        "name": "TestCustombind"
+        "file": "binding_extensions_public_test.go",
+        "name": "TestBindingExtensionPublicComposition"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Explicit immutable ConfigureBinding with named exact typed model/media/value registration and nonbody naming; duplicate rejection and explicit Replace replace Nancy predicate competition. Public examples and native middleware tests preserve request/host ownership. See binding_extensions_test.go, binding_extensions_public_test.go, examples/binding and docs/binding.md for selection, raw canonical snapshots, once-per-attempt conversion, common guarded results, caps and safe error trees.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultFieldNameConverterFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/ModelBinding/DefaultModelBinderLocatorFixture.cs"
@@ -1334,7 +1334,7 @@
       "title": "Implement validation contracts and bind-and-validate helpers",
       "issue": 62,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy/Validation",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation"
@@ -1353,10 +1353,10 @@
         "Exercise custom messages, nested field paths and explicit versus combined binding/validation"
       ],
       "target": {
-        "file": "parity/validation_test.go",
-        "name": "TestValidation"
+        "file": "validation_public_test.go",
+        "name": "TestValidationProtectedInvalidHasNoSideEffects"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented exact named immutable validator registration/composition, ordered same-field/model results, direct and combined helpers, localization and opt-in protected client JSON responses; see validation*_test.go and docs/validation.md for safe faults, cancellation/Abort and cleanup.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation/CompositeValidatorFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Tests/Unit/Validation/DefaultValidatorLocatorFixture.cs",
@@ -1369,7 +1369,7 @@
       "title": "Provide equivalents of DataAnnotations and FluentValidation integrations",
       "issue": 61,
       "owner": "binding",
-      "status": "planned",
+      "status": "implemented",
       "sources": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Validation.DataAnnotations",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/src/Nancy.Validation.FluentValidation",
@@ -1391,10 +1391,10 @@
         "Test external-package registration and documented missing-validator diagnostics"
       ],
       "target": {
-        "file": "parity/validationadapters_test.go",
-        "name": "TestValidationadapters"
+        "file": "validationtags/validationtags_test.go",
+        "name": "TestTagsRulesNestedMapPrivacyAndConcurrency"
       },
-      "notes": "Go implementation pending; retained Nancy 2.x contract, including inherited behavior.",
+      "notes": "Implemented optional maintained validate-tag adapter plus independent typed fluent/custom core rules; explicit external registration, required/length/range/nested/custom/multiple failures and migration documented in docs/validation.md. Adapter owns startup configuration, bounds cycles, redacts map keys and is covered by root gates.",
       "tests": [
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.DataAnnotations.Tests/DataAnnotationsValidatorFixture.cs",
         "https://github.com/NancyFx/Nancy/tree/dbdbe9428caea06c17d34a507c9216fe35abadc4/test/Nancy.Validation.FluentValidation.Tests/FluentValidationValidatorFactoryFixture.cs"

@@ -1,6 +1,6 @@
 ---
 governs:
-  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**', 'research/**', 'docs/reference/**', 'scripts/quality/**', 'nancytest/**']
+  paths: ['*.go', 'go.mod', 'Taskfile.yml', 'cmd/**', 'internal/**', 'examples/**', '.github/**', 'research.tmp/**', 'research/**', 'docs/reference/**', 'scripts/quality/**', 'nancytest/**', 'validationtags/**']
   shapes: [placement, build-constraints]
   verify: source
 ---
@@ -23,7 +23,11 @@ governs:
 | Local checks and independent CI | `Taskfile.yml`, `.github/workflows/go.yml` | Serial Task recipes and Go-version/race jobs |
 | Behavior provenance and scope | `docs/*parity.md`, comparison/generator docs | Source/test mappings in those documents |
 
-The root module and optional tool use no external Go dependencies (`go.mod`).
+The root runtime package and generator import only standard-library/root code.
+The optional `validationtags/` package in this same module imports pinned
+`go-playground/validator/v10` and its transitive dependencies recorded in go.mod/go.sum.
+Importing the root package does not import that adapter; the module dependency graph
+still includes it. It is included in the root test, race, coverage and CRAP gates.
 The generator imports the runtime, not the reverse (`internal/nancygen/generate.go`).
 Application code can use the runtime without depending on the generator.
 
@@ -32,10 +36,10 @@ Application code can use the runtime without depending on the generator.
 `task check` invokes `sh scripts/quality/check.sh`. This shared serial gate runs
 formatter regression/check, generator freshness, structural parity verification,
 root and all three isolated modules' build/vet/test/race checks, the existing
-capture fuzz smoke test and coverage-backed CRAP 30. `scripts/quality/crap.sh`
+capture plus binding fields/JSON/XML/multipart/extensions fuzz smokes and coverage-backed CRAP 30. `scripts/quality/crap.sh`
 measures every module with `-coverpkg=./...`, scans each module separately with its own import-path mapping, covering all Go
 production source using isolated `github.com/padiazg/go-crap@v0.5.1`.
-No runtime dependency is added. CGO and a C compiler are required for race tests.
+Quality tools remain separate from runtime imports. CGO and a C compiler are required for race tests.
 Generate changes deliberately with `task generate` before checking freshness.
 
 | Added area | Placement |
@@ -136,3 +140,28 @@ error/status handling, writer capabilities and constructor ownership.
 
 AdmissionConfig uses the same typed configuration snapshot. Application owns bounded
 event-driven admission and cooperative deadlines; see [lifecycle.md](lifecycle.md).
+
+Model binding uses private presence nodes in binding_values.go and one policy
+application layer in binding_policy.go. Source adapters collect input without
+mutating protected targets. BindInto commits the candidate once after checking
+errors and cancellation. Bounded JSON/XML/URL-encoded body caching belongs to the existing
+requestScope; binding adds no dispatcher or lifecycle owner. JSON/XML adapters preserve leaf presence and share policy application; multipart
+uses a single DeferCleanup upload owner for generated paths and opened readers.
+Multipart shares the parser selection lock and common binding policy; named
+custom binding roles are implemented in binding_extensions*.go. See [uploads.md](uploads.md). See [binding.md](binding.md).
+
+
+Binding extensions live in binding_extensions*.go and feed the existing presence
+and policy layer. Exact typed registrations are immutable Nancy snapshots; callback
+source snapshots exclude the protected target and host readers. Custom byte input
+uses the same request-scope cache; upload readers retain the existing cleanup owner.
+Native pre-parsed multipart storage remains host-owned. See binding.md for source
+staging, once-per-attempt conversion, error trees and the trusted callback boundary.
+
+
+Validation contracts, exact named registrations, independent typed fluent rules and
+opt-in BindValidated responses live in validation*.go. Domain validators receive only
+context.Context and T. Optional validationtags owns a configured library instance,
+bounds direct graphs, redacts map-key namespaces and freezes registration before use.
+No handler reflection shape or default response negotiation changed. See
+[validation.md](validation.md) and [milestone-04.md](milestone-04.md).

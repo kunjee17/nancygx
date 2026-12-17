@@ -33,6 +33,8 @@ type Nancy struct {
 	middleware              []Middleware
 	chain                   http.Handler
 	chainID                 *int
+	bindingExtensions       []BindingExtensionOption
+	validationOptions       []ValidationOption
 	dependencies            []DependencyOption
 	dependencyResolver      DependencyResolver
 	startup                 []namedHook[StartupHook]
@@ -116,6 +118,20 @@ func (n *Nancy) Include(modules ...*Nancy) *Nancy {
 	for _, module := range modules {
 		if module == nil {
 			panic(fmt.Errorf("%w: nil include", ErrInvalidModule))
+		}
+		for _, o := range module.validationOptions {
+			var err error
+			result.validationOptions, err = validationRegister(result.validationOptions, o)
+			if err != nil {
+				panic(err)
+			}
+		}
+		for _, o := range module.bindingExtensions {
+			var err error
+			result.bindingExtensions, err = extensionRegister(result.bindingExtensions, o)
+			if err != nil {
+				panic(err)
+			}
 		}
 		for _, b := range module.dependencies {
 			if _, exists := result.binding(b.key); exists {

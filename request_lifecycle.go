@@ -9,11 +9,24 @@ import (
 
 type executionKey struct{}
 type requestScope struct {
-	dependencies *Scope
-	mu           sync.Mutex
-	closed       bool
-	cleanups     []Cleanup
-	errs         []error
+	bindingMu         sync.Mutex
+	uploadConfig      UploadConfig
+	uploadBinding     BindingConfig
+	uploadParts       int
+	uploadFiles       []UploadedFile
+	bindingBody       []byte
+	bindingFormat     string
+	bindingLimit      int64
+	bindingRead       bool
+	bindingReadError  error
+	bindingParsed     bool
+	bindingFormValues Dictionary
+	bindingFormError  error
+	dependencies      *Scope
+	mu                sync.Mutex
+	closed            bool
+	cleanups          []Cleanup
+	errs              []error
 }
 
 func (c *Context) DeferCleanup(f Cleanup) error {

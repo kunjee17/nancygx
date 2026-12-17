@@ -13,5 +13,8 @@ for module in . research/http research/support research.tmp; do
     go test -race -p 1 -parallel 1 ./...
   )
 done
-go test -run '^$' -fuzz '^FuzzCapturedPathRoundTrip$' -fuzztime 3s -parallel 1 .
+go test -p 1 -run '^$' -fuzz '^FuzzCapturedPathRoundTrip$' -fuzztime 3s -parallel 1 .
+for target in FuzzBindingFields FuzzBindingJSON FuzzBindingXML FuzzMultipartBinding FuzzBindingExtensions; do
+  go test -p 1 -run '^$' -fuzz "^${target}$" -fuzztime 5s -parallel 1 .
+done
 sh scripts/quality/crap.sh

@@ -58,8 +58,8 @@ at startup. Custom ConfigurationValidator.ValidateConfiguration runs at startup.
 Query counts nonempty encoded ampersand-delimited pairs, including repeated keys,
 before ParseQuery materialization. Exceeding the configured limit returns
 ErrParameterLimit and nil data; no truncation, partial dictionary or body read
-occurs. Each successful call returns fresh maps/slices. Form/multipart reuse of
-this limit and bounded body/spool ownership belong to milestone04.
+occurs. Each successful call returns fresh maps/slices. URL-encoded form binding reuses
+this limit. Multipart limits and request-owned spool cleanup are described in [uploads](uploads.md).
 
 # Source adaptations and adapter scope
 
@@ -72,11 +72,11 @@ Extensions/StringExtensions.AsQueryDictionary materializes then truncates unique
 keys; Go rejects excess encoded pairs before allocation. The legacy Mono async
 upload switch has no Go role; body/spool ownership replaces stream switching in04.
 
-JSON/XML/view/tracing/diagnostics types store configuration only. JSON casing,
-enum and response adapters arrive in05, JSON body byte/depth enforcement in04;
-XML adapters are04/05, view rendering remains later, error detail is lifecycle
-Task4 and full tracing/diagnostics dashboard belong to10. These types do not
-assert serializers, binders, views, tracing or a diagnostics dashboard exist.
+JSON/XML body adapters enforce their byte/depth configuration. View/tracing/diagnostics types store configuration only. JSON casing,
+enum and response adapters arrive in05;
+XML body binding is implemented; XML response formatting is05, view rendering remains later, error detail is lifecycle
+Task4 and full tracing/diagnostics dashboard belong to10. The configuration-only view, tracing and diagnostics types do not
+assert that view rendering, tracing or a diagnostics dashboard exist.
 
 Evidence: configuration_test.go and configuration_external_test.go cover defaults,
 normalization, providers, validation, exact keys, snapshots, caller ownership,
@@ -93,3 +93,27 @@ error/status handling, writer capabilities and constructor ownership.
 
 AdmissionConfig uses the same typed configuration snapshot. Application owns bounded
 event-driven admission and cooperative deadlines; see [lifecycle.md](lifecycle.md).
+
+BindingConfig is a builtin by-value category. MaxFormBytes and MaxQueryBytes
+normalize zero to 1048576 and reject negatives or values above 1073741824.
+MaxDepth defaults to 64 and is bounded by 256. MaxFields and
+MaxCollectionElements default to 1000 and are bounded by 1000000.
+See [binding.md](binding.md) for source priority, update policy and format scope.
+
+`UploadConfig` is an immutable built-in category. Defaults, validation, memory/disk
+limits and TempDir ownership are defined in [uploads.md](uploads.md).
+
+
+`ConfigureBinding` registers immutable named optional binders, media deserializers,
+value converters and a field naming convention. Its With/Replace helpers are
+independent of typed category Configure and do not require Build. Custom media
+limits use BodyDeserializerConfig (zero defaults: 1MiB, depth64; maxima: 1GiB,
+depth256), intersected with BindingConfig and JSON/XML category bounds. Included
+registrations are imported with strict duplicate validation. See [binding.md](binding.md).
+
+Validation declarations use `ConfigureValidation` with named `WithValidator`/
+`ReplaceValidator` options and an optional named localizer. They are separate from
+component default providers and use exact generic type identity. Include imports
+validators app-wide in deterministic order; missing exact-type validation is a
+configuration fault. The optional validationtags adapter owns a freshly configured
+instance and completes all setup before concurrent use. See [validation.md](validation.md).
