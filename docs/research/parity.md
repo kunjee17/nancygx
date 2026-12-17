@@ -176,3 +176,64 @@ nancytest.TestDependencyBuilderConcurrent. Lifecycle scope is described in
 work remains outside this issue's implemented dependency scope.
 
 | Named application/module pipelines, native middleware, bounded error/status recovery | Nancy v2.0.0 NamedPipelineBase, NancyEngine, Routing.DefaultRequestDispatcher, ErrorHandling.DefaultStatusCodeHandler | pipeline*_test.go; testdata/pipeline-release/main.go | [Contract and Go adaptations](../pipelines.md) |
+
+Milestone04 JSON/XML body adapters now have executable coverage in
+`TestBindingStructuredPublicNative`, `TestBindingJSONSafety`,
+`TestBindingXMLSafety`, `TestBindingXMLExternalEntities`,
+`TestBindingBodyHooks`, and `TestBindingXMLInheritedCustomNamespace`.
+They adapt Nancy v2.0.0 `JsonBodyDeserializer`/`XmlBodyDeserializer` to bounded,
+one-pass Go request ownership and Go json/xml tags. These tests cover ordinary
+names, nested fields, collections, namespace/attribute/path mapping, custom
+receivers, strict malformed/unsafe input and common binding policies. See
+[binding.md](../binding.md) for explicit unsupported advanced mappings. This
+records body-adapter evidence for #67/#66 without promoting response serializers,
+response negotiation or complete Nancy serialization parity. Binding update, multipart,
+custom registration and validation evidence is recorded below and in milestone-04.md.
+
+Multipart (#65) now has source-to-test evidence against pinned Nancy HttpMultipart,
+HttpMultipartBoundary and HttpFile: TestUploadMultipartLifetime (binary/repeated/empty
+parts, preamble/epilogue and metadata), TestUploadMetadataAndHeaders (Unicode filename*,
+original path spellings and invalid headers), TestUploadLimitsAndFailureCleanup and
+TestUploadEpilogueCap (actual byte/part bounds), TestUploadNonseekableAndCache
+(streaming body and shared binding cache), TestUploadMidStreamCleanup and
+TestUploadsNativeRequestLifetime (cancellation/Abort and native chunked lifetime).
+TestUploadsReceivingConfiguration verifies receiving Include policy and isolated temp
+storage; FuzzMultipartBinding checks bounded malformed input and resource cleanup.
+See [uploads.md](../uploads.md) for the streaming and ownership adaptations. #64
+update policy, custom registration and native pre-parsed form evidence is recorded
+below; milestone-04.md audits all eight issue contracts.
+
+
+### Explicit binding extensions (milestone04 Task4)
+
+| Nancy pinned role | Go adaptation | Executable evidence |
+| --- | --- | --- |
+| DefaultModelBinderLocator first matching user binder before fallback | Exact typed keys, duplicate rejection, explicit replacement and default fallback only when unregistered | TestExtensionRegistrationAndInclude; TestExtensionModelRawSelectionAndGuards; TestBindingModelPublicUnknownDerivation |
+| IBodyDeserializer user before default | Exact media/type plus copied bounded bytes and JSON/XML safety preflight | TestExtensionCustomMediaOwnership; TestExtensionCustomBodyBoundsAndPreflight; examples/binding |
+| ITypeConverter user before builtin | Exact value type, pointer traversal, once per attempted source and guarded decoded application | TestExtensionBodyAndConverterCounts; TestExtensionPointersAndExcluded; TestExtensionGuardedStructuredConvertersAcrossSources |
+| IFieldNameConverter nonbody names | Optional named segment convention, deterministic alias/canonical collisions | TestBindingExtensionPublicComposition; TestExtensionUnknownCanonicalCollision |
+| BindingConfig/DefaultBinder update policy | One common transactional policy across all adapters; canonical exclusions and NoOverwrite | binding_test.go; binding_body_test.go; upload_test.go; TestExtensionGuardedStructuredConvertersAcrossSources |
+| Request body/form ownership | Copied native PostForm, borrowed multipart storage, independent request-owned readers | TestBindingExtensionsNativeMiddleware; TestExtensionPreparsedMultipartBorrowedLifetime |
+
+Nancy reference: src/Nancy/ModelBinding and test/Nancy.Tests/Unit/ModelBinding at
+pinned dbdbe9428caea06c17d34a507c9216fe35abadc4. Go intentionally withholds the old
+model/host body stream, uses exact typed registration instead of scanning predicates,
+and preserves original cause trees behind outward StageBinding errors. This does
+not add response serialization or raw XML node/attribute mapping modes.
+
+
+### Validation roles (milestone04)
+
+| Nancy v2.0.0 authority | Go adaptation | Executable evidence |
+| --- | --- | --- |
+| Validation/DefaultValidatorLocator, CompositeValidator | Exact named type keys; ordered multiple validators; explicit missing fault | TestValidationRegistrySnapshotsAndInclude; TestValidationExplicitExternalRegistration |
+| ModelValidationResult/Error, ModuleExtensions | Fresh ordered same-field/model results; direct and combined helpers | TestValidationDomainCompositionAndOwnership; TestValidationProtectedStatusAndDirectAuthority |
+| DataAnnotationsValidator and its shipped fixtures | Declarative maintained tags; custom/model rules; display/localization policy | TestTagsRulesNestedMapPrivacyAndConcurrency; TestTagsNilTypeSetupMalformedAndCustom; TestValidationLocalizationAndConcurrency |
+| FluentValidationValidator, factory/adapters and shipped fixtures | Independent typed Check/Use, required/length/range/nested, explicit external registration | TestValidationDomainCompositionAndOwnership; TestValidationNestedAndFluentImmutability; TestValidationExplicitExternalRegistration |
+| Protected bind/validate role | Opt-in safe JSON 400/413/415/422, no rejected business side effects, cleanup | TestValidationProtectedInvalidHasNoSideEffects; TestValidationProtectedInfrastructureNeverBusiness; TestValidationUploadCleanupOnRejection; TestValidationNativeProtectedRoute |
+
+Source pinned dbdbe9428caea06c17d34a507c9216fe35abadc4. Go adaptations and
+library boundaries are explicit in [validation.md](../validation.md). Source
+Composite.ToDictionary duplicate-field failure and module-level result accumulation
+are deliberately replaced by ordered grouping and fresh per-call slices. No CLR
+attribute inheritance, assembly scan or exact FluentValidation syntax claim is made.

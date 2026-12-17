@@ -55,13 +55,17 @@ type RequestConfig struct{ ParameterLimit int }
 func DefaultRequestConfig() RequestConfig { return RequestConfig{ParameterLimit: 1000} }
 func builtinConfiguration() configurationRegistry {
 	r := make(configurationRegistry)
-	for _, v := range []any{DefaultJSONConfig(), DefaultXMLConfig(), DefaultViewConfig(), DefaultTracingConfig(), DefaultDiagnosticsConfig(), RoutingConfig{}, DefaultRequestConfig(), DefaultAdmissionConfig()} {
+	for _, v := range []any{DefaultJSONConfig(), DefaultXMLConfig(), DefaultViewConfig(), DefaultTracingConfig(), DefaultDiagnosticsConfig(), RoutingConfig{}, DefaultRequestConfig(), DefaultAdmissionConfig(), DefaultBindingConfig(), DefaultUploadConfig()} {
 		r[reflect.TypeOf(v)] = configurationBinding{value: ValueOf(v), builtin: true}
 	}
 	return r
 }
 func normalizeConfiguration(value any) (any, error) {
 	switch v := value.(type) {
+	case UploadConfig:
+		return normalizeUploadConfig(v)
+	case BindingConfig:
+		return normalizeBindingConfig(v)
 	case AdmissionConfig:
 		return v, validateAdmission(v)
 	case JSONConfig:

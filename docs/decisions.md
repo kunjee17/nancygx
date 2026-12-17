@@ -116,3 +116,30 @@ synchronous and cooperative: no detached timeout goroutine can outlive owned sco
 Cancellation only changes default terminal error status when the failure matches
 that request cause. Existing custom and intentional responses remain authoritative.
 This adapts Nancy async cancellation and Tower readiness to net/http ownership.
+
+## 2026-12-17 — Explicit validation roles and optional maintained tags
+
+- **Decision:** Keep root Validator[T]/ValidatorFunc contracts independent of HTTP and
+  libraries, with fresh ordered results, safe field/model metadata and preserved fault
+  causes. Exact named immutable registrations compose all validators for T; missing
+  validation is a fatal configuration fault. Independent typed fluent/custom rules and
+  a context-based localization hook implement both shipped integration roles.
+- **Protected routes:** BindValidated opts into JSON 400/413/415/422 responses and
+  prevents rejected business effects, using the existing supported handler shape.
+  Direct helpers preserve application response authority. Existing cleanup owns uploads.
+- **Adapter:** Same-module validationtags pins go-playground/validator/v10 v10.30.6
+  for maintained declarative/nested/custom rules. All registration finishes before
+  publication. Direct graphs are bounded/cycle-checked, private upload owners skipped,
+  and map-key namespaces redacted. Nil model pointers are invalid data. The root runtime
+  and generator import closure remains stdlib/root-only; go.mod/go.sum explicitly carry
+  optional adapter dependencies, included in all root quality checks.
+- **Adaptations:** Go zero/pointer presence, rune lengths, grouped duplicates, fresh
+  results and explicit missing diagnostics replace CLR/ToDictionary/module-state behavior.
+  No CLR scanning/attribute syntax, exact FluentValidation syntax, general response
+  formatter or negotiation compatibility is claimed.
+- **Reviewed limitation:** XML currently copies ancestor token/raw storage with
+  O(body size times depth) retained amplification under configured hard bounds. Preserve
+  the tested custom decoder namespace behavior in this milestone and document the
+  limitation explicitly instead of claiming a linear-memory parser rewrite.
+- **Evidence:** validation*_test.go, validationtags/validationtags_test.go,
+  examples/validation, binding_naming_bounds_test.go and milestone-04.md.

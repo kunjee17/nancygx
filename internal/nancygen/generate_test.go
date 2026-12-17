@@ -121,7 +121,7 @@ func TestGeneratedWrappersCompileAndExecuteSupportedSignatures(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	writeSource(t, dir, "go.mod", "module generatedfixture\n\ngo 1.26\n\nrequire github.com/kunjee17/nancygx v0.0.0\nreplace github.com/kunjee17/nancygx => "+strconv.Quote(root)+"\n")
+	writeSource(t, dir, "go.mod", "module generatedfixture\n\ngo 1.26.0\n\nrequire github.com/kunjee17/nancygx v0.0.0\nreplace github.com/kunjee17/nancygx => "+strconv.Quote(root)+"\n")
 	writeSource(t, dir, "demo.go", `package demo
 import n "github.com/kunjee17/nancygx"
 //nancy:module /demo

@@ -36,7 +36,8 @@ and decoded invalid UTF-8 return an error and a nil map. Query never reads bodie
 These explicit errors, key-without-equals as an empty string, and checked Go
 conversion are intentional adaptations from Nancy dynamic coercion.
 
-`c.Response` is nil during hooks/handler execution. After normal dispatch it holds
+`c.Response` is nil before a result exists. After hooks and status processing can
+inspect the current materialized response. After normal dispatch it holds
 the validated materialized result (default status 200). Handler errors, recovered
 panics and invalid metadata produce safe status 500. Its headers and body are
 copied for this request, protecting reusable responses from retained-context
@@ -149,3 +150,5 @@ error/status handling, writer capabilities and constructor ownership.
 
 Optional bounded admission and cooperative request budgets belong to Application;
 see [lifecycle.md](lifecycle.md). Zero policy preserves ordinary bare Nancy dispatch.
+
+Typed request model updates are described in [binding.md](binding.md).
